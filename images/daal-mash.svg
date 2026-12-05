@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Shahi Daal Mash Tarka">
+  <defs>
+    <radialGradient id="tableBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#4e1d24"/>
+      <stop offset="100%" stop-color="#260e12"/>
+    </radialGradient>
+    <radialGradient id="daalFill" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f4d58d"/>
+      <stop offset="70%" stop-color="#dca646"/>
+      <stop offset="100%" stop-color="#b87d24"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#tableBg)"/>
+  <!-- Copper Serving Plate -->
+  <circle cx="400" cy="310" r="215" fill="#c9852c" stroke="#f0c46c" stroke-width="5"/>
+  <circle cx="400" cy="310" r="192" fill="#fbf8f1" stroke="#8b1526" stroke-width="6"/>
+  <!-- Daal Mash -->
+  <circle cx="400" cy="310" r="168" fill="url(#daalFill)"/>
+  <!-- Butter Tarka Swirls -->
+  <path d="M310 290 Q365 235 430 270 T495 315" fill="none" stroke="#8b1526" stroke-width="10" stroke-linecap="round" opacity="0.72"/>
+  <path d="M320 345 Q390 385 465 340" fill="none" stroke="#b3341f" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="400" cy="300" r="24" fill="#fff2b2" opacity="0.9"/>
+  <!-- Roasted Cumin & Herbs -->
+  <ellipse cx="355" cy="275" rx="5" ry="2" transform="rotate(25 355 275)" fill="#3b1d12"/>
+  <ellipse cx="445" cy="295" rx="5" ry="2" transform="rotate(-20 445 295)" fill="#3b1d12"/>
+  <ellipse cx="382" cy="355" rx="5" ry="2" transform="rotate(40 382 355)" fill="#3b1d12"/>
+  <ellipse cx="425" cy="255" rx="5" ry="2" transform="rotate(-35 425 255)" fill="#3b1d12"/>
+  <!-- Ginger Julienne & Chili -->
+  <rect x="372" y="280" width="38" height="4" rx="2" transform="rotate(18 372 280)" fill="#f7e8a4"/>
+  <rect x="392" y="305" width="42" height="4" rx="2" transform="rotate(-14 392 305)" fill="#f7e8a4"/>
+  <circle cx="430" cy="328" r="9" fill="#2d7a36"/>
+  <circle cx="362" cy="322" r="8" fill="#2d7a36"/>
+  <circle cx="395" cy="260" r="7" fill="#c72c2c"/>
+</svg>

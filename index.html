@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feastify — Heritage Restaurant &amp; Boutique Hotel</title>
+  <meta name="description" content="Feastify Restaurant & Hotel blends royal Desi & Handi cuisine, crisp Fast Food, artisan Sweets, and boutique luxury hotel suites in warm crimson and gold hospitality." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="Feastify Home">
+        <span class="brand-mark">F</span>
+        <span class="brand-text">
+          <span class="brand-name">Feastify</span>
+          <span class="brand-tag">Restaurant &amp; Hotel</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="#hotel-suites">Hotel &amp; Suites</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Open order cart">
+          <span>Order</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="images/hero-feast.jpg" alt="Feastify royal candlelit dining spread with copper handis, biryani, and warm naan" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-pill">Fine Dining &amp; Boutique Hospitality</span>
+          <h1 class="hero-title">
+            Royal Flavors, <span>Timeless Comfort</span>
+          </h1>
+          <p class="hero-desc">
+            From slow-simmered Mutton Handi, overnight Nawab Nihari, and saffron Biryani to crisp Zinger Burgers, Gajar ka Halwa, and serene luxury suites upstairs—welcome to Feastify.
+          </p>
+          <div class="hero-actions">
+            <a href="menu.html" class="btn btn-gold">Explore Full Menu</a>
+            <a href="#reservations" class="btn btn-outline-light">Reserve Table or Suite</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>18+</strong>
+              <span>Signature Kitchen Dishes</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span>Hotel Room Dining</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.9 &#9733;</strong>
+              <span>Guest Satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Chef's Featured Dish">
+          <img src="images/mutton-handi.jpg" alt="Shahi Mutton Handi served in copper pot" class="hero-card-img" />
+          <span class="hero-card-badge">Chef's Signature</span>
+          <h3>Shahi Mutton Handi</h3>
+          <p>Tender boneless mutton slow-cooked in a clay handi with roasted spices, fresh cream, and julienned ginger.</p>
+          <div class="hero-card-footer">
+            <span class="hero-card-price">Rs. 2,450</span>
+            <button type="button" class="btn btn-primary btn-sm" data-add-to-cart="mutton-handi">
+              + Add to Order
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Menu Categories Overview -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curated Kitchens</span>
+            <h2 class="section-title">Four Culinary Worlds Under One Roof</h2>
+            <p class="section-subtitle">
+              Browse directly by specialty—whether you crave heritage copper-pot curries, crisp fast food, traditional sweets, or fresh tandoor breads and coolers.
+            </p>
+          </div>
+          <a href="menu.html" class="btn btn-outline">View Complete Menu</a>
+        </div>
+
+        <div class="category-strip">
+          <a href="menu.html?category=desi" class="category-tile">
+            <div>
+              <div class="category-icon" aria-hidden="true">&#127858;</div>
+              <h3>Desi &amp; Handi</h3>
+              <p>Mutton Handi &amp; Karahi, slow-braised Nihari, Royal Dum Biryani, and buttery Daal Mash.</p>
+            </div>
+            <span class="category-link">Explore Desi &amp; Handi &rarr;</span>
+          </a>
+
+          <a href="menu.html?category=fastfood" class="category-tile">
+            <div>
+              <div class="category-icon" aria-hidden="true">&#127828;</div>
+              <h3>Fast Food</h3>
+              <p>Double-crunch Zinger Burgers, Fiery Nashville Zingers, Masala Fries, and Loaded Cheese Fries.</p>
+            </div>
+            <span class="category-link">Explore Fast Food &rarr;</span>
+          </a>
+
+          <a href="menu.html?category=sweets" class="category-tile">
+            <div>
+              <div class="category-icon" aria-hidden="true">&#127854;</div>
+              <h3>Sweets</h3>
+              <p>Warm Desi Ghee Gajar ka Halwa with khoya and chilled royal Lab-e-Shireen topped with nuts.</p>
+            </div>
+            <span class="category-link">Explore Sweets &rarr;</span>
+          </a>
+
+          <a href="menu.html?category=breads-beverages" class="category-tile">
+            <div>
+              <div class="category-icon" aria-hidden="true">&#129380;</div>
+              <h3>Breads &amp; Beverages</h3>
+              <p>Sesame Roghni Naan, Garlic Butter Naan, Tandoori Roti, Mint Margarita, and Cold Drinks.</p>
+            </div>
+            <span class="category-link">Explore Breads &amp; Drinks &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="section-pad bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Guest Favorites</span>
+            <h2 class="section-title">Signature Plates Ready to Order</h2>
+            <p class="section-subtitle">
+              Add dishes directly to your persistent order tray for home delivery, dine-in pre-order, or hotel room service.
+            </p>
+          </div>
+          <a href="menu.html" class="btn btn-primary">Filter &amp; Search Menu</a>
+        </div>
+
+        <div class="menu-grid" id="featuredMenuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Boutique Hotel & Suites -->
+    <section class="section-pad" id="hotel-suites">
+      <div class="container">
+        <div class="hotel-feature">
+          <div class="hotel-image-wrap">
+            <img src="images/hotel-suite.svg" alt="Feastify Boutique Hotel luxury suite with cream walls, crimson velvet, and gold lamps" />
+            <div class="hotel-caption">
+              <strong>The Crimson &amp; Gold Wing</strong> — Boutique suites designed for serene rest above the city's finest dining room.
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow">Feastify Boutique Hotel</span>
+            <h2 class="section-title">Stay Where Great Meals Begin</h2>
+            <p class="section-subtitle">
+              Our upstairs hotel pairs heritage warmth with modern quiet luxury. Every guest enjoys complimentary artisan breakfast, priority dining reservations, and 24-hour room service from the full Feastify kitchen.
+            </p>
+            <ul class="amenity-list">
+              <li><span class="amenity-dot"></span>Plush King &amp; Queen Suites</li>
+              <li><span class="amenity-dot"></span>24/7 In-Room Tandoor Dining</li>
+              <li><span class="amenity-dot"></span>Complimentary Morning Breakfast</li>
+              <li><span class="amenity-dot"></span>Private Family Dining Lounges</li>
+              <li><span class="amenity-dot"></span>Valet Parking &amp; Concierge</li>
+              <li><span class="amenity-dot"></span>Airport Chauffeur on Request</li>
+            </ul>
+            <a href="#reservations" class="btn btn-primary">Book a Suite</a>
+          </div>
+        </div>
+
+        <div class="suites-grid" id="suitesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Reservations Section -->
+    <section class="section-pad bg-alt" id="reservations">
+      <div class="container">
+        <div class="reservation-band">
+          <div>
+            <span class="eyebrow">Table &amp; Room Concierge</span>
+            <h2 class="section-title">Reserve Your Table or Suite</h2>
+            <p>
+              Planning a family dawat, business dinner, or overnight boutique stay? Share your preferred date and party size, and our hospitality desk will arrange everything before you arrive.
+            </p>
+          </div>
+
+          <form class="reservation-form" id="reservationForm">
+            <div class="form-group">
+              <label for="resName">Full Name</label>
+              <input type="text" id="resName" class="form-control" placeholder="e.g., Zainab Raza" required />
+            </div>
+            <div class="form-group">
+              <label for="resPhone">Phone Number</label>
+              <input type="tel" id="resPhone" class="form-control" placeholder="+92 300 0000000" required />
+            </div>
+            <div class="form-group">
+              <label for="resType">Booking Type</label>
+              <select id="resType" class="form-control">
+                <option value="Dining Table Reservation">Dining Table Reservation</option>
+                <option value="Hotel Suite Stay">Hotel Suite Stay</option>
+                <option value="Private Banquet &amp; Dawat">Private Banquet &amp; Dawat</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="resGuests">Guests</label>
+              <input type="number" id="resGuests" class="form-control" min="1" max="40" value="4" required />
+            </div>
+            <div class="form-group">
+              <label for="resDate">Preferred Date</label>
+              <input type="date" id="resDate" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="resTime">Preferred Time</label>
+              <select id="resTime" class="form-control">
+                <option value="1:00 PM (Lunch)">1:00 PM (Lunch)</option>
+                <option value="7:30 PM (Dinner)" selected>7:30 PM (Dinner)</option>
+                <option value="9:30 PM (Late Dinner)">9:30 PM (Late Dinner)</option>
+                <option value="2:00 PM (Hotel Check-in)">2:00 PM (Hotel Check-in)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="resNotes">Special Requests</label>
+              <input type="text" id="resNotes" class="form-control" placeholder="Suite choice, seating preference, or celebration note" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Confirm Reservation Request</button>
+            </div>
+            <div class="form-feedback" id="resFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Guest Voices</span>
+            <h2 class="section-title">Memorable Evenings &amp; Restful Stays</h2>
+          </div>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark">F</span>
+            <span class="brand-text">
+              <span class="brand-name">Feastify</span>
+              <span class="brand-tag">Restaurant &amp; Hotel</span>
+            </span>
+          </div>
+          <p>
+            Crafting authentic Desi &amp; Handi feasts, crispy fast food favorites, royal sweets, and boutique luxury stays with heartfelt hospitality.
+          </p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="menu.html?category=desi">Desi &amp; Handi</a></li>
+            <li><a href="menu.html?category=sweets">Royal Sweets</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Hospitality</h4>
+          <ul class="footer-links">
+            <li><a href="#hotel-suites">Hotel &amp; Suites</a></li>
+            <li><a href="#reservations">Table Booking</a></li>
+            <li><a href="#reservations">Private Banquets</a></li>
+            <li><a href="menu.html?category=breads-beverages">Breads &amp; Beverages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Visit &amp; Hours</h4>
+          <ul class="footer-links">
+            <li>48 Heritage Boulevard, Gulberg III, Lahore</li>
+            <li>Dining: 12:00 PM &ndash; 1:00 AM Daily</li>
+            <li>Hotel Desk: Open 24 Hours</li>
+            <li>concierge@feastify.example</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Feastify Restaurant &amp; Hotel. All rights reserved.</span>
+        <span>Crafted in Deep Crimson, Warm Gold &amp; Cream.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Order Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your Order Cart">
+    <div class="cart-header">
+      <h2>Your Feastify Order</h2>
+      <button type="button" class="cart-close" id="cartClose" aria-label="Close order drawer">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-footer">
+      <div class="order-mode-group" role="group" aria-label="Order fulfillment mode">
+        <button type="button" class="mode-btn active" data-mode="Delivery">Delivery</button>
+        <button type="button" class="mode-btn" data-mode="Dine-In">Dine-In</button>
+        <button type="button" class="mode-btn" data-mode="Room Service">Room Service</button>
+      </div>
+
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rs. 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery / Service</span>
+          <span id="cartFee">Rs. 0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="cartTotal">Rs. 0</span>
+        </div>
+      </div>
+
+      <div class="cart-actions">
+        <button type="button" class="btn btn-primary" id="checkoutBtn">Place Order</button>
+        <button type="button" class="btn btn-outline btn-sm" id="clearCartBtn">Clear</button>
+      </div>
+
+      <div class="checkout-confirmation" id="checkoutConfirmation" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
