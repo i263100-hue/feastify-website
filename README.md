@@ -5,9 +5,9 @@ A responsive delivery-only static website for **Feastify Cloud Kitchen**, styled
 ## Pages & Categories
 
 - **`index.html`** — Cloud Kitchen home with category cards, quick-order featured dishes, delivery & payment promise, and customer reviews.
-- **`ramzan.html`** — Ramzan (Iftar & Sehri) menu featuring `Samosa`, `Pakora`, `Dahi Bhallay / Dahi Baray`, `Chana Chaat`, `Fruit Chaat`, `Mixed Vegetable Pakoray`, `Spring Rolls`, `Rooh Afza / Sharbat`, `Paratha`, and `Lassi`.
-- **`desi-handi.html`** — Desi & Handi menu featuring Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Shahi Daal Mash, Seekh Kabab, Chapal Kabab, Shami Kabab, Chicken Tikka, Malai Boti, and Sajji.
-- **`fast-food.html`** — Fast Food menu featuring `Feastify Crunch Zinger Burger`, `Anda Shami Burger`, `Royal Fiery Zinger Burger`, `Crispy Lahori Gol Gappay`, and Fries.
+- **`ramzan.html`** — Ramzan (Iftar & Sehri) menu featuring `Samosa`, `Pakora`, `Dahi Bhallay / Dahi Baray`, `Chana Chaat`, `Fruit Chaat`, `Mixed Vegetable Pakoray`, `Spring Rolls`, `Paratha`, and `Lassi`.
+- **`desi-handi.html`** — Desi & Handi menu featuring Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Seekh Kabab, Chapal Kabab, Shami Kabab, Chicken Tikka, Malai Boti, and Sajji.
+- **`fast-food.html`** — Fast Food menu featuring `Feastify Crunch Zinger Burger`, `Anda Shami Burger`, `Royal Fiery Zinger Burger`, `Crispy Club Sandwich`, `Smoky Chicken Tikka Sandwich`, `Crispy Lahori Gol Gappay`, and Fries.
 - **`sweets.html`** — Sweets menu featuring `Desi Ghee Gajar ka Halwa`, `Warm Khoya Gulab Jamun`, `Crispy Desi Ghee Jalebi`, `Zafrani Matka Kheer`, `Pistachio Royal Ras Malai`, and `Shahi Lab-e-Shireen`.
 - **`breads.html`** — Tandoor Breads menu featuring `Classic Naan`, `Roghni Naan`, `Garlic Butter Naan`, and `Khamiri Tandoori Roti`.
 - **`beverages.html`** — Chilled Beverages menu featuring `Pepsi`, `Coca-Cola`, `Cola Next`, `Sprite`, `Fanta`, `7UP`, and `Water Bottle (Mineral Water)`.
@@ -33,8 +33,8 @@ A responsive delivery-only static website for **Feastify Cloud Kitchen**, styled
 feastify-website/
 ├── index.html          # Cloud Kitchen home & category overview
 ├── ramzan.html         # Ramzan Iftar & Sehri specials
-├── desi-handi.html     # Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, BBQ & Daal Mash
-├── fast-food.html      # Zinger Burgers, Bun Kabab, Gol Gappay & Fries
+├── desi-handi.html     # Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao & BBQ
+├── fast-food.html      # Zinger Burgers, Sandwiches, Bun Kabab, Gol Gappay & Fries
 ├── sweets.html         # Gajar ka Halwa, Gulab Jamun, Jalebi, Kheer, Ras Malai & Lab-e-Shireen
 ├── breads.html         # Classic Naan, Roghni Naan, Garlic Naan & Tandoori Roti
 ├── beverages.html      # Pepsi, Coca-Cola, Cola Next, Sprite, Fanta, 7UP & Mineral Water
