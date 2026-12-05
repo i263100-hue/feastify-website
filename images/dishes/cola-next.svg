@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Chilled Cola Next Bottle">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#5d131f"/>
+      <stop offset="65%" stop-color="#2b0910"/>
+      <stop offset="100%" stop-color="#170408"/>
+    </radialGradient>
+    <linearGradient id="bottleGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b0907"/>
+      <stop offset="28%" stop-color="#4e1b13"/>
+      <stop offset="52%" stop-color="#260c09"/>
+      <stop offset="82%" stop-color="#140604"/>
+      <stop offset="100%" stop-color="#3a1610"/>
+    </linearGradient>
+    <linearGradient id="labelRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c81d25"/>
+      <stop offset="50%" stop-color="#9e111b"/>
+      <stop offset="100%" stop-color="#700b12"/>
+    </linearGradient>
+    <linearGradient id="iceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#d8eef8" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="540" fill="url(#studioBg)"/>
+
+  <!-- Table surface -->
+  <ellipse cx="400" cy="455" rx="280" ry="42" fill="#0d0204" opacity="0.72"/>
+  <ellipse cx="400" cy="445" rx="190" ry="22" fill="#d99b26" opacity="0.16"/>
+
+  <!-- Ice cubes beside bottle -->
+  <rect x="242" y="398" width="44" height="40" rx="8" transform="rotate(-12 264 418)" fill="url(#iceGrad)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="278" y="410" width="38" height="35" rx="7" transform="rotate(14 297 427)" fill="url(#iceGrad)" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="498" y="406" width="46" height="40" rx="8" transform="rotate(11 521 426)" fill="url(#iceGrad)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- Bottle Cap -->
+  <rect x="377" y="48" width="46" height="22" rx="4" fill="#b71721" stroke="#f0c46c" stroke-width="1.5"/>
+  <line x1="382" y1="53" x2="418" y2="53" stroke="#f0c46c" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Bottle Neck & Body -->
+  <path d="M380 70 L420 70 L424 128 C448 164 468 188 468 232 L468 424 C468 444 452 454 434 454 L366 454 C348 454 332 444 332 424 L332 232 C332 188 352 164 376 128 Z" fill="url(#bottleGlass)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2"/>
+
+  <!-- Highlight reflection -->
+  <path d="M354 205 C347 224 345 256 345 415" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round"/>
+  <path d="M388 85 L385 132 C371 155 362 172 358 188" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cola Next Label -->
+  <rect x="333" y="232" width="134" height="122" fill="url(#labelRed)"/>
+  <rect x="333" y="232" width="134" height="6" fill="#f0c46c"/>
+  <rect x="333" y="348" width="134" height="6" fill="#f0c46c"/>
+  <path d="M333 272 Q400 248 467 272 L467 284 Q400 262 333 284 Z" fill="#ffffff" opacity="0.18"/>
+
+  <text x="400" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#ffffff" letter-spacing="0.5">Cola</text>
+  <text x="400" y="321" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="700" fill="#f0c46c" letter-spacing="2">NEXT</text>
+  <text x="400" y="340" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1.5">CHILLED 500ML</text>
+
+  <!-- Condensation droplets -->
+  <circle cx="360" cy="182" r="3" fill="#ffffff" opacity="0.5"/>
+  <circle cx="438" cy="204" r="2.5" fill="#ffffff" opacity="0.45"/>
+  <circle cx="448" cy="382" r="3.5" fill="#ffffff" opacity="0.45"/>
+  <circle cx="352" cy="390" r="2.8" fill="#ffffff" opacity="0.4"/>
+  <circle cx="424" cy="412" r="2.2" fill="#ffffff" opacity="0.45"/>
+</svg>

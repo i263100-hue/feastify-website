@@ -451,7 +451,7 @@
       body.innerHTML = `
         <div class="cart-empty">
           <h3>Your delivery cart is empty</h3>
-          <p>Add Ramzan Iftar &amp; Sehri specials, Desi &amp; Handi dishes, Zinger Burgers, Sweets, or fresh Tandoor Breads.</p>
+          <p>Add Ramzan Iftar &amp; Sehri specials, Desi &amp; Handi dishes, Burgers, Sweets, Breads, or chilled Beverages.</p>
           <a href="ramzan.html" class="btn btn-outline btn-sm">Explore Ramzan Menu</a>
         </div>
       `;

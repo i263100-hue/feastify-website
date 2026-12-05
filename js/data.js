@@ -14,29 +14,36 @@ window.FEASTIFY_DATA = {
       id: 'desi-handi',
       label: 'Desi & Handi',
       page: 'desi-handi.html',
-      image: 'images/mutton-handi.jpg',
-      summary: 'Mutton Handi, Karahi, Nihari, Biryani, Pulao, Korma, Paye, BBQ Kababs, Chicken Tikka, Malai Boti, and Sajji.'
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nihari_and_Korma_with_Khamiri_Roti.jpg?width=800',
+      summary: 'Mutton Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Daal Mash, Seekh Kabab, Chapal Kabab, Shami Kabab, Tikka, Malai Boti & Sajji.'
     },
     {
       id: 'fast-food',
       label: 'Fast Food',
       page: 'fast-food.html',
-      image: 'images/zinger-fries.jpg',
-      summary: 'Double-crunch Zinger Burgers, Golden & Loaded Cheese Fries, Karachi Bun Kabab, and Crispy Gol Gappay.'
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fast_Food_Fried_Chicken_Sandwiches.jpg?width=800',
+      summary: 'Crunch & Fiery Zinger Burgers, Anda Shami Burger, Crispy Gol Gappay, Golden Masala Fries, and Loaded Cheese Fries.'
     },
     {
       id: 'sweets',
       label: 'Sweets',
       page: 'sweets.html',
-      image: 'images/sweets.jpg',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gulab_Jamuns.jpg?width=800',
       summary: 'Desi Ghee Gajar ka Halwa, Gulab Jamun, Zafrani Kheer, Ras Malai, Jalebi, and chilled Lab-e-Shireen.'
     },
     {
-      id: 'breads-drinks',
-      label: 'Breads & Drinks',
-      page: 'breads-drinks.html',
-      image: 'images/breads-drinks.jpg',
-      summary: 'Tandoor-baked Plain, Roghni & Garlic Naan, Tandoori Roti, and ice-cold Cold Drinks.'
+      id: 'breads',
+      label: 'Breads',
+      page: 'breads.html',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Butter_Naan.jpg?width=800',
+      summary: 'Fresh charcoal-tandoor Classic Naan, Roghni Naan, Garlic Butter Naan, and Khamiri Tandoori Roti packed warm in foil.'
+    },
+    {
+      id: 'beverages',
+      label: 'Beverages',
+      page: 'beverages.html',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cola_tonic_and_lemonade.jpg?width=800',
+      summary: 'Chilled Pepsi, Coca-Cola, Cola Next, Sprite, Fanta, 7UP, and Mineral Water Bottles delivered cold with your meal.'
     }
   ],
 
@@ -158,7 +165,7 @@ window.FEASTIFY_DATA = {
       spice: 'Ice Cold Rose',
       tag: 'Iftar Thirst Quencher',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rooh_Afza_(Sharbat).JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rooh_afza.jpg?width=800',
       description:
         'Classic chilled ruby rose and herbal sharbat served over ice with soaked basil seeds (tukhm-e-malanga) and fresh mint.'
     },
@@ -173,7 +180,7 @@ window.FEASTIFY_DATA = {
       spice: 'Buttery Flaky',
       tag: 'Sehri Classic',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Paratha.JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lachha-paratha.jpg?width=800',
       description:
         'Hand-layered whole-wheat griddle paratha brushed with pure desi ghee until crisp and golden—crafted fresh for Sehri curries and kababs.'
     },
@@ -240,21 +247,6 @@ window.FEASTIFY_DATA = {
         'Overnight slow-braised shank in rich bone-marrow gravy infused with long pepper and fennel, delivered with fresh ginger, lemon, and green chilies.'
     },
     {
-      id: 'maghaz-nihari',
-      name: 'Maghaz Mutton Nihari',
-      category: 'desi-handi',
-      categoryLabel: 'Desi & Handi',
-      subcategory: 'Nihari & Paye',
-      price: 1950,
-      unit: 'Royal Bowl',
-      spice: 'Medium',
-      tag: 'Heritage',
-      featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nalli_Nihari.JPG?width=800',
-      description:
-        'Velvety mutton nihari finished with butter-poached maghaz and toasted whole spices for deep royal warmth.'
-    },
-    {
       id: 'lahori-paye',
       name: 'Lahori Mutton Paye',
       category: 'desi-handi',
@@ -285,6 +277,21 @@ window.FEASTIFY_DATA = {
         'Succulent mutton braised in caramelized onion, whipped yogurt, cardamom, and toasted almond korma gravy.'
     },
     {
+      id: 'shahi-daal-mash',
+      name: 'Shahi Daal Mash',
+      category: 'desi-handi',
+      categoryLabel: 'Desi & Handi',
+      subcategory: 'Korma & Daal',
+      price: 780,
+      unit: 'Sealed Bowl',
+      spice: 'Mild & Buttery',
+      tag: 'Vegetarian',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Urad_daal_with_assorted_indian_bread_and_salad.jpg?width=800',
+      description:
+        'Creamy split urad lentils slow-cooked with garlic and topped with a sizzling desi ghee, roasted cumin, and red chili tarka.'
+    },
+    {
       id: 'royal-dum-biryani',
       name: 'Royal Dum Biryani',
       category: 'desi-handi',
@@ -310,7 +317,7 @@ window.FEASTIFY_DATA = {
       spice: 'Zesty & Bold',
       tag: 'House Favorite',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sindhi_Biryani.JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Biryani.jpg?width=800',
       description:
         'Traditional Sindhi-style spiced basmati steamed with tender mutton, golden potatoes, dried plums, and green herbs.'
     },
@@ -330,21 +337,6 @@ window.FEASTIFY_DATA = {
         'Long-grain basmati simmered in slow-extracted mutton yakhni stock with whole black cardamom, fennel, and caramelized onions.'
     },
     {
-      id: 'shahi-daal-mash',
-      name: 'Shahi Daal Mash Tarka',
-      category: 'desi-handi',
-      categoryLabel: 'Desi & Handi',
-      subcategory: 'Korma & Daal',
-      price: 780,
-      unit: 'Sealed Bowl',
-      spice: 'Mild & Buttery',
-      tag: 'Vegetarian',
-      featured: false,
-      image: 'images/daal-mash.svg',
-      description:
-        'Creamy split urad lentils slow-cooked with garlic and topped with a sizzling desi ghee, roasted cumin, and red chili tarka.'
-    },
-    {
       id: 'seekh-kabab',
       name: 'Charcoal Beef Seekh Kabab',
       category: 'desi-handi',
@@ -355,13 +347,13 @@ window.FEASTIFY_DATA = {
       spice: 'Smoky Medium',
       tag: 'Coal Grilled',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Seekh_Kabab.JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Seekh_Kebab_getting_grilled.jpg?width=800',
       description:
         'Juicy hand-minced beef skewers seasoned with fresh green chilies, coriander, and roasted garam masala grilled over glowing charcoal.'
     },
     {
       id: 'chapli-kabab',
-      name: 'Peshawari Chapli Kabab',
+      name: 'Peshawari Chapal Kabab',
       category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'BBQ & Kababs',
@@ -370,7 +362,7 @@ window.FEASTIFY_DATA = {
       spice: 'Bold & Zesty',
       tag: 'Peshawari',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chapli_Kabab.JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Peshawari_Chapli_Kabab_by_Chef_Nina.jpg?width=800',
       description:
         'Crisp-edged traditional flat beef patties studded with crushed coriander seeds, anardana pomegranate, green chilies, and fresh tomato.'
     },
@@ -385,7 +377,7 @@ window.FEASTIFY_DATA = {
       spice: 'Warm & Savory',
       tag: 'Homemade Style',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shami_Kebab.JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shami_kebab.jpg?width=800',
       description:
         'Shredded beef and chana daal patties pan-seared in egg wash until golden brown—ideal alongside Biryani, Pulao, or Paratha.'
     },
@@ -441,7 +433,7 @@ window.FEASTIFY_DATA = {
       name: 'Feastify Crunch Zinger Burger',
       category: 'fast-food',
       categoryLabel: 'Fast Food',
-      subcategory: 'Zinger Burgers',
+      subcategory: 'Burgers',
       price: 790,
       unit: 'Brioche Burger',
       spice: 'Crispy Mild',
@@ -452,34 +444,34 @@ window.FEASTIFY_DATA = {
         'Double-crunch marinated chicken thigh fillet, melted aged cheddar, crisp iceberg lettuce, and smoky house sauce in a toasted brioche bun.'
     },
     {
-      id: 'fiery-zinger-burger',
-      name: 'Royal Fiery Zinger Burger',
+      id: 'anda-shami-burger',
+      name: 'Anda Shami Burger',
       category: 'fast-food',
       categoryLabel: 'Fast Food',
-      subcategory: 'Zinger Burgers',
-      price: 860,
-      unit: 'Brioche Burger',
-      spice: 'Hot & Tangy',
-      tag: 'Spicy Hit',
-      featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Burger_With_French_Fries.jpg?width=800',
-      description:
-        'Extra-crispy zinger glazed with spiced chili honey, pickled jalapeños, pepper jack cheese, and roasted garlic aioli.'
-    },
-    {
-      id: 'karachi-bun-kabab',
-      name: 'Karachi Anda Shami Bun Kabab',
-      category: 'fast-food',
-      categoryLabel: 'Fast Food',
-      subcategory: 'Street Specials',
+      subcategory: 'Burgers',
       price: 520,
       unit: 'Toasted Bun + Chutney',
       spice: 'Tangy Street',
       tag: 'Street Legend',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bun_Kabab.JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kebab_bun_01.jpg?width=800',
       description:
         'Spiced shami kabab patty topped with fluffy fried egg, crunchy red onions, slaw, and signature green tamarind chutney in a buttered bun.'
+    },
+    {
+      id: 'fiery-zinger-burger',
+      name: 'Royal Fiery Zinger Burger',
+      category: 'fast-food',
+      categoryLabel: 'Fast Food',
+      subcategory: 'Burgers',
+      price: 860,
+      unit: 'Brioche Burger',
+      spice: 'Hot & Tangy',
+      tag: 'Spicy Hit',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fried_chicken_burger_.jpg?width=800',
+      description:
+        'Extra-crispy zinger glazed with spiced chili honey, pickled jalapeños, pepper jack cheese, and roasted garlic aioli.'
     },
     {
       id: 'lahori-gol-gappay',
@@ -619,43 +611,43 @@ window.FEASTIFY_DATA = {
         'Silky chilled vermicelli milk custard folded with whipped cream, seasonal fruits, ruby jelly cubes, and toasted almonds.'
     },
 
-    // Breads & Drinks
+    // Breads (Breads only)
     {
       id: 'roghni-naan',
       name: 'Roghni Naan',
-      category: 'breads-drinks',
-      categoryLabel: 'Breads & Drinks',
-      subcategory: 'Breads',
+      category: 'breads',
+      categoryLabel: 'Breads',
+      subcategory: 'Naan',
       price: 140,
       unit: 'Fresh Tandoor Piece',
       spice: 'Butter & Sesame',
       tag: 'Tandoor Fresh',
       featured: false,
-      image: 'images/breads-drinks.jpg',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Roghni_Naan.jpg?width=800',
       description:
         'Soft, blistered clay-oven flatbread brushed generously with melted butter and toasted white sesame seeds, wrapped in foil.'
     },
     {
       id: 'plain-naan',
-      name: 'Classic Tandoori Naan',
-      category: 'breads-drinks',
-      categoryLabel: 'Breads & Drinks',
-      subcategory: 'Breads',
+      name: 'Classic Naan',
+      category: 'breads',
+      categoryLabel: 'Breads',
+      subcategory: 'Naan',
       price: 100,
       unit: 'Fresh Tandoor Piece',
       spice: 'Soft Clay Oven',
       tag: 'Everyday Essential',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Naan.JPG?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Naan_baked_in_Tandoor.jpg?width=800',
       description:
         'Fluffy leavened white-flour naan slapped fresh onto blazing charcoal tandoor walls for a light char and pillowy crumb.'
     },
     {
       id: 'garlic-butter-naan',
       name: 'Garlic Butter Naan',
-      category: 'breads-drinks',
-      categoryLabel: 'Breads & Drinks',
-      subcategory: 'Breads',
+      category: 'breads',
+      categoryLabel: 'Breads',
+      subcategory: 'Naan',
       price: 170,
       unit: 'Fresh Tandoor Piece',
       spice: 'Herbed Garlic',
@@ -668,9 +660,9 @@ window.FEASTIFY_DATA = {
     {
       id: 'tandoori-roti',
       name: 'Khamiri Tandoori Roti',
-      category: 'breads-drinks',
-      categoryLabel: 'Breads & Drinks',
-      subcategory: 'Breads',
+      category: 'breads',
+      categoryLabel: 'Breads',
+      subcategory: 'Roti',
       price: 70,
       unit: 'Single Roti',
       spice: 'Whole Wheat',
@@ -680,35 +672,112 @@ window.FEASTIFY_DATA = {
       description:
         'Traditional whole-wheat flatbread baked crisp on the blazing walls of our charcoal tandoor.'
     },
+
+    // Beverages
     {
-      id: 'chilled-cold-drink',
-      name: 'Chilled Cold Drink (500ml)',
-      category: 'breads-drinks',
-      categoryLabel: 'Breads & Drinks',
-      subcategory: 'Cold Drink',
+      id: 'beverage-pepsi',
+      name: 'Pepsi',
+      category: 'beverages',
+      categoryLabel: 'Beverages',
+      subcategory: 'Cola & Sodas',
       price: 180,
-      unit: '500ml Bottle',
+      unit: 'Chilled Can / Bottle',
       spice: 'Ice Cold',
-      tag: 'Refreshing',
+      tag: 'Chilled',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cola_tonic_and_lemonade.jpg?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pepsi_Can.jpg?width=800',
       description:
-        'Sparkling chilled cola, lemon-lime, or orange soft drink delivered cold alongside your meal.'
+        'Crisp, ice-cold Pepsi delivered chilled alongside your piping-hot Feastify handi, biryani, or burger order.'
     },
     {
-      id: 'fresh-mint-margarita',
-      name: 'Chilled Cold Drink & Lime Cooler (1.5L)',
-      category: 'breads-drinks',
-      categoryLabel: 'Breads & Drinks',
-      subcategory: 'Cold Drink',
-      price: 360,
-      unit: '1.5L Family Bottle',
+      id: 'beverage-coca-cola',
+      name: 'Coca-Cola',
+      category: 'beverages',
+      categoryLabel: 'Beverages',
+      subcategory: 'Cola & Sodas',
+      price: 180,
+      unit: 'Chilled Bottle',
       spice: 'Ice Cold',
-      tag: 'Family Pack',
+      tag: 'Classic Fizz',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mint_lemonade.jpg?width=800',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Coca-cola_bottle.jpg?width=800',
       description:
-        'Large chilled family bottle of sparkling cold drink or zesty mint cooler ideal for group handi and biryani deliveries.'
+        'Refreshing ice-cold Coca-Cola served straight from our cold storage hub for crisp meal pairing.'
+    },
+    {
+      id: 'beverage-cola-next',
+      name: 'Cola Next',
+      category: 'beverages',
+      categoryLabel: 'Beverages',
+      subcategory: 'Cola & Sodas',
+      price: 160,
+      unit: '500ml Chilled Bottle',
+      spice: 'Ice Cold',
+      tag: 'Local Favorite',
+      featured: false,
+      image: 'images/dishes/cola-next.svg',
+      description:
+        'Chilled Pakistani Cola Next with bold caramelized cola fizz, packed cold in insulated drink sleeves.'
+    },
+    {
+      id: 'beverage-sprite',
+      name: 'Sprite',
+      category: 'beverages',
+      categoryLabel: 'Beverages',
+      subcategory: 'Citrus & Fruit',
+      price: 180,
+      unit: 'Chilled Bottle',
+      spice: 'Lemon-Lime Cold',
+      tag: 'Crisp Citrus',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sprite_bottle.JPG?width=800',
+      description:
+        'Clean, caffeine-free lemon-lime Sprite delivered chilled to balance rich spiced karahi and BBQ platters.'
+    },
+    {
+      id: 'beverage-fanta',
+      name: 'Fanta',
+      category: 'beverages',
+      categoryLabel: 'Beverages',
+      subcategory: 'Citrus & Fruit',
+      price: 180,
+      unit: 'Chilled Bottle',
+      spice: 'Orange Fizz',
+      tag: 'Fruity Chill',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fanta_1500ml.jpg?width=800',
+      description:
+        'Vibrant sparkling orange Fanta served ice-cold for Zinger burgers, fries, and family feasts.'
+    },
+    {
+      id: 'beverage-7up',
+      name: '7UP',
+      category: 'beverages',
+      categoryLabel: 'Beverages',
+      subcategory: 'Citrus & Fruit',
+      price: 180,
+      unit: 'Chilled Bottle',
+      spice: 'Lemon-Lime Cold',
+      tag: 'Refreshing',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/7UP_Bottle.jpg?width=800',
+      description:
+        'Zesty chilled 7UP lemon-lime soda delivered cold—a timeless match for Biryani, Nihari, and Iftar snacks.'
+    },
+    {
+      id: 'beverage-water',
+      name: 'Water Bottle (Mineral Water)',
+      category: 'beverages',
+      categoryLabel: 'Beverages',
+      subcategory: 'Water',
+      price: 90,
+      unit: '500ml Sealed Bottle',
+      spice: 'Chilled Pure',
+      tag: 'Essential',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Plastic_Water_Bottle.jpg?width=800',
+      description:
+        'Sealed chilled mineral water bottle purified and packed cold for every doorstep delivery.'
     }
   ],
 
@@ -727,7 +796,7 @@ window.FEASTIFY_DATA = {
     },
     {
       quote:
-        'Best late-night Biryani, Seekh Kabab, and Roghni Naan delivery in town. Quick checkout and zero packaging leaks.',
+        'Best late-night Biryani, Seekh Kabab, and Roghni Naan with chilled Cola Next delivery in town. Quick checkout and zero packaging leaks.',
       author: 'Sana Farooq',
       role: 'Repeat Cloud Kitchen Guest'
     }

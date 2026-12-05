@@ -6,10 +6,11 @@ A responsive delivery-only static website for **Feastify Cloud Kitchen**, styled
 
 - **`index.html`** — Cloud Kitchen home with category cards, quick-order featured dishes, delivery & payment promise, and customer reviews.
 - **`ramzan.html`** — Ramzan (Iftar & Sehri) menu featuring `Samosa`, `Pakora`, `Dahi Bhallay / Dahi Baray`, `Chana Chaat`, `Fruit Chaat`, `Mixed Vegetable Pakoray`, `Spring Rolls`, `Rooh Afza / Sharbat`, `Paratha`, and `Lassi`.
-- **`desi-handi.html`** — Desi & Handi menu featuring Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Daal Mash, Seekh Kabab, Chapli Kabab, Shami Kabab, Chicken Tikka, Malai Boti, and Sajji.
-- **`fast-food.html`** — Fast Food menu featuring Zinger Burgers, `Karachi Anda Shami Bun Kabab`, `Crispy Lahori Gol Gappay`, and Fries.
+- **`desi-handi.html`** — Desi & Handi menu featuring Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Shahi Daal Mash, Seekh Kabab, Chapal Kabab, Shami Kabab, Chicken Tikka, Malai Boti, and Sajji.
+- **`fast-food.html`** — Fast Food menu featuring `Feastify Crunch Zinger Burger`, `Anda Shami Burger`, `Royal Fiery Zinger Burger`, `Crispy Lahori Gol Gappay`, and Fries.
 - **`sweets.html`** — Sweets menu featuring `Desi Ghee Gajar ka Halwa`, `Warm Khoya Gulab Jamun`, `Crispy Desi Ghee Jalebi`, `Zafrani Matka Kheer`, `Pistachio Royal Ras Malai`, and `Shahi Lab-e-Shireen`.
-- **`breads-drinks.html`** — Breads & Drinks menu featuring `Classic Tandoori Naan`, `Roghni Naan`, `Garlic Butter Naan`, `Khamiri Tandoori Roti`, and chilled `Cold Drink` options.
+- **`breads.html`** — Tandoor Breads menu featuring `Classic Naan`, `Roghni Naan`, `Garlic Butter Naan`, and `Khamiri Tandoori Roti`.
+- **`beverages.html`** — Chilled Beverages menu featuring `Pepsi`, `Coca-Cola`, `Cola Next`, `Sprite`, `Fanta`, `7UP`, and `Water Bottle (Mineral Water)`.
 - **`checkout.html`** — Cart summary, distance-based delivery calculator, advance payment selection (`Easypaisa`, `JazzCash`, `Bank Account Transfer`), payment confirmation screenshot upload, and Owner/Admin Payment Verification.
 
 ## Delivery Distance & Free Delivery Rules (PKR)
@@ -35,7 +36,8 @@ feastify-website/
 ├── desi-handi.html     # Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, BBQ & Daal Mash
 ├── fast-food.html      # Zinger Burgers, Bun Kabab, Gol Gappay & Fries
 ├── sweets.html         # Gajar ka Halwa, Gulab Jamun, Jalebi, Kheer, Ras Malai & Lab-e-Shireen
-├── breads-drinks.html  # Breads & Cold Drinks
+├── breads.html         # Classic Naan, Roghni Naan, Garlic Naan & Tandoori Roti
+├── beverages.html      # Pepsi, Coca-Cola, Cola Next, Sprite, Fanta, 7UP & Mineral Water
 ├── checkout.html       # Cart summary, distance rules, payment & screenshot verification
 ├── css/
 │   └── styles.css      # Theme variables, responsive layout & payment card UI
