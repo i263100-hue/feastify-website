@@ -685,7 +685,7 @@ window.FEASTIFY_DATA = {
       spice: 'Ice Cold',
       tag: 'Classic Fizz',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Coca-cola_bottle.jpg?width=800',
+      image: 'images/cocaa-cola.png',
       description:
         'Refreshing ice-cold Coca-Cola served straight from our cold storage hub for crisp meal pairing.'
     },
@@ -700,7 +700,7 @@ window.FEASTIFY_DATA = {
       spice: 'Ice Cold',
       tag: 'Local Favorite',
       featured: false,
-      image: 'images/dishes/cola.nxt.svg',
+      image: 'images/dishes/cola-next.jpg',
       description:
         'Chilled Pakistani Cola Next with bold caramelized cola fizz, packed cold in insulated drink sleeves.'
     },
@@ -715,7 +715,7 @@ window.FEASTIFY_DATA = {
       spice: 'Lemon-Lime Cold',
       tag: 'Crisp Citrus',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sprite_bottle.JPG?width=800',
+      image: 'images/spritee.jpg',
       description:
         'Clean, caffeine-free lemon-lime Sprite delivered chilled to balance rich spiced karahi and BBQ platters.'
     },
@@ -730,7 +730,7 @@ window.FEASTIFY_DATA = {
       spice: 'Orange Fizz',
       tag: 'Fruity Chill',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fanta_1500ml.jpg?width=800',
+      image: 'images/fantaa.jpg',
       description:
         'Vibrant sparkling orange Fanta served ice-cold for Zinger burgers, fries, and family feasts.'
     },
@@ -745,7 +745,7 @@ window.FEASTIFY_DATA = {
       spice: 'Lemon-Lime Cold',
       tag: 'Refreshing',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/7UP_Bottle.jpg?width=800',
+      image: 'images/7 uppp.jpg',
       description:
         'Zesty chilled 7UP lemon-lime soda delivered cold—a timeless match for Biryani, Nihari, and Iftar snacks.'
     },
@@ -760,7 +760,7 @@ window.FEASTIFY_DATA = {
       spice: 'Chilled Pure',
       tag: 'Essential',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Plastic_Water_Bottle.jpg?width=800',
+      image: 'images/waterrr.jpg',
       description:
         'Sealed chilled mineral water bottle purified and packed cold for every doorstep delivery.'
     }
