@@ -7,22 +7,22 @@ window.FEASTIFY_DATA = {
       id: 'ramzan',
       label: 'Ramzan',
       page: 'ramzan.html',
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iftari.JPG?width=800',
-      summary: 'Iftar & Sehri specials: Samosa, Pakora, Dahi Bhallay, Chana & Fruit Chaat, Spring Rolls, Rooh Afza, Paratha, and Lassi.'
+      image: 'images/dishes/samosa.jpg',
+      summary: 'Iftar & Sehri specials: Samosa, Pakora, Dahi Bhallay, Chana & Fruit Chaat, Spring Rolls, and Lassi.'
     },
     {
       id: 'desi-handi',
       label: 'Desi & Handi',
       page: 'desi-handi.html',
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nihari_and_Korma_with_Khamiri_Roti.jpg?width=800',
-      summary: 'Mutton Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Daal Mash, Seekh Kabab, Chapal Kabab, Shami Kabab, Tikka, Malai Boti & Sajji.'
+      image: 'images/mutton-handi.jpg',
+      summary: 'Mutton Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Seekh Kabab, Chapal Kabab, Shami Kabab, Tikka, Malai Boti & Sajji.'
     },
     {
       id: 'fast-food',
       label: 'Fast Food',
       page: 'fast-food.html',
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fast_Food_Fried_Chicken_Sandwiches.jpg?width=800',
-      summary: 'Crunch & Fiery Zinger Burgers, Anda Shami Burger, Crispy Gol Gappay, Golden Masala Fries, and Loaded Cheese Fries.'
+      image: 'images/zinger-fries.jpg',
+      summary: 'Crunch & Fiery Zinger Burgers, Anda Shami Burger, Crispy Club & Smoky Chicken Tikka Sandwiches, Crispy Gol Gappay, Golden Masala Fries, and Loaded Cheese Fries.'
     },
     {
       id: 'sweets',
@@ -35,14 +35,14 @@ window.FEASTIFY_DATA = {
       id: 'breads',
       label: 'Breads',
       page: 'breads.html',
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Butter_Naan.jpg?width=800',
+      image: 'images/dishes/classic-naan.jpg',
       summary: 'Fresh charcoal-tandoor Classic Naan, Roghni Naan, Garlic Butter Naan, and Khamiri Tandoori Roti packed warm in foil.'
     },
     {
       id: 'beverages',
       label: 'Beverages',
       page: 'beverages.html',
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cola_tonic_and_lemonade.jpg?width=800',
+      image: 'images/dishes/pepsi.jpg',
       summary: 'Chilled Pepsi, Coca-Cola, Cola Next, Sprite, Fanta, 7UP, and Mineral Water Bottles delivered cold with your meal.'
     }
   ],
@@ -155,36 +155,6 @@ window.FEASTIFY_DATA = {
         'Golden shatter-crisp pastry rolls filled with shredded pepper chicken, cabbage, carrots, and toasted sesame, served with sweet chili dip.'
     },
     {
-      id: 'ramzan-rooh-afza',
-      name: 'Chilled Rooh Afza / Sharbat',
-      category: 'ramzan',
-      categoryLabel: 'Ramzan',
-      subcategory: 'Iftar Drinks',
-      price: 220,
-      unit: '500ml Sealed Bottle',
-      spice: 'Ice Cold Rose',
-      tag: 'Iftar Thirst Quencher',
-      featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rooh_afza.jpg?width=800',
-      description:
-        'Classic chilled ruby rose and herbal sharbat served over ice with soaked basil seeds (tukhm-e-malanga) and fresh mint.'
-    },
-    {
-      id: 'ramzan-paratha',
-      name: 'Flaky Sehri Lachha Paratha',
-      category: 'ramzan',
-      categoryLabel: 'Ramzan',
-      subcategory: 'Sehri Specials',
-      price: 160,
-      unit: 'Hot Foil-Wrapped',
-      spice: 'Buttery Flaky',
-      tag: 'Sehri Classic',
-      featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lachha-paratha.jpg?width=800',
-      description:
-        'Hand-layered whole-wheat griddle paratha brushed with pure desi ghee until crisp and golden—crafted fresh for Sehri curries and kababs.'
-    },
-    {
       id: 'ramzan-lassi',
       name: 'Traditional Sehri Sweet Lassi',
       category: 'ramzan',
@@ -257,7 +227,7 @@ window.FEASTIFY_DATA = {
       spice: 'Rich & Spiced',
       tag: 'Slow Simmered',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gosht_Paya_Nihari.jpg?width=800',
+      image: 'images/dishes/lahori-paye.jpg',
       description:
         'Traditional overnight-simmered mutton trotters in gelatin-rich spiced broth, garnished with fresh cilantro, ginger, and lemon.'
     },
@@ -266,30 +236,15 @@ window.FEASTIFY_DATA = {
       name: 'Shahi Badami Mutton Korma',
       category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
-      subcategory: 'Korma & Daal',
+      subcategory: 'Korma',
       price: 2150,
       unit: 'Sealed Handi Box',
       spice: 'Mild Aromatic',
       tag: 'Royal Curry',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Korma_(Indian).jpg?width=800',
+      image: 'images/dishes/badami-korma.jpg',
       description:
         'Succulent mutton braised in caramelized onion, whipped yogurt, cardamom, and toasted almond korma gravy.'
-    },
-    {
-      id: 'shahi-daal-mash',
-      name: 'Shahi Daal Mash',
-      category: 'desi-handi',
-      categoryLabel: 'Desi & Handi',
-      subcategory: 'Korma & Daal',
-      price: 780,
-      unit: 'Sealed Bowl',
-      spice: 'Mild & Buttery',
-      tag: 'Vegetarian',
-      featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Urad_daal_with_assorted_indian_bread_and_salad.jpg?width=800',
-      description:
-        'Creamy split urad lentils slow-cooked with garlic and topped with a sizzling desi ghee, roasted cumin, and red chili tarka.'
     },
     {
       id: 'royal-dum-biryani',
@@ -317,7 +272,7 @@ window.FEASTIFY_DATA = {
       spice: 'Zesty & Bold',
       tag: 'House Favorite',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Biryani.jpg?width=800',
+      image: 'images/dishes/sindhi-biryani.jpg',
       description:
         'Traditional Sindhi-style spiced basmati steamed with tender mutton, golden potatoes, dried plums, and green herbs.'
     },
@@ -362,7 +317,7 @@ window.FEASTIFY_DATA = {
       spice: 'Bold & Zesty',
       tag: 'Peshawari',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Peshawari_Chapli_Kabab_by_Chef_Nina.jpg?width=800',
+      image: 'images/dishes/chapli-kabab.jpg',
       description:
         'Crisp-edged traditional flat beef patties studded with crushed coriander seeds, anardana pomegranate, green chilies, and fresh tomato.'
     },
@@ -379,7 +334,7 @@ window.FEASTIFY_DATA = {
       featured: false,
       image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shami_kebab.jpg?width=800',
       description:
-        'Shredded beef and chana daal patties pan-seared in egg wash until golden brown—ideal alongside Biryani, Pulao, or Paratha.'
+        'Shredded beef and chana daal patties pan-seared in egg wash until golden brown—ideal alongside Biryani, Pulao, or Naan.'
     },
     {
       id: 'chicken-tikka',
@@ -472,6 +427,36 @@ window.FEASTIFY_DATA = {
       image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fried_chicken_burger_.jpg?width=800',
       description:
         'Extra-crispy zinger glazed with spiced chili honey, pickled jalapeños, pepper jack cheese, and roasted garlic aioli.'
+    },
+    {
+      id: 'crispy-club-sandwich',
+      name: 'Crispy Club Sandwich',
+      category: 'fast-food',
+      categoryLabel: 'Fast Food',
+      subcategory: 'Sandwiches',
+      price: 690,
+      unit: 'Triple-Decker + Fries',
+      spice: 'Savory Herb',
+      tag: 'Triple Decker',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Club_Sandwich_2015.jpg?width=800',
+      description:
+        'Triple-layered toasted club sandwich stacked with chargrilled chicken, fried egg, cheddar cheese, crisp lettuce, and herbed mayo—served with golden fries.'
+    },
+    {
+      id: 'smoky-chicken-tikka-sandwich',
+      name: 'Smoky Chicken Tikka Sandwich',
+      category: 'fast-food',
+      categoryLabel: 'Fast Food',
+      subcategory: 'Sandwiches',
+      price: 650,
+      unit: 'Toasted Panini + Dip',
+      spice: 'Smoky Medium',
+      tag: 'Desi Fusion',
+      featured: false,
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_Chicken_Sandwich.jpg?width=800',
+      description:
+        'Shredded charcoal chicken tikka tossed with caramelized onions, melted mozzarella, mint-garlic sauce, and jalapeños in crisp toasted bread.'
     },
     {
       id: 'lahori-gol-gappay',
@@ -638,7 +623,7 @@ window.FEASTIFY_DATA = {
       spice: 'Soft Clay Oven',
       tag: 'Everyday Essential',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Naan_baked_in_Tandoor.jpg?width=800',
+      image: 'images/dishes/classic-naan.jpg',
       description:
         'Fluffy leavened white-flour naan slapped fresh onto blazing charcoal tandoor walls for a light char and pillowy crumb.'
     },
@@ -685,7 +670,7 @@ window.FEASTIFY_DATA = {
       spice: 'Ice Cold',
       tag: 'Chilled',
       featured: false,
-      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pepsi_Can.jpg?width=800',
+      image: 'images/dishes/pepsi.jpg',
       description:
         'Crisp, ice-cold Pepsi delivered chilled alongside your piping-hot Feastify handi, biryani, or burger order.'
     },
@@ -715,7 +700,7 @@ window.FEASTIFY_DATA = {
       spice: 'Ice Cold',
       tag: 'Local Favorite',
       featured: false,
-      image: 'images/dishes/cola-next.svg',
+      image: 'images/dishes/cola.nxt.svg',
       description:
         'Chilled Pakistani Cola Next with bold caramelized cola fizz, packed cold in insulated drink sleeves.'
     },
@@ -790,7 +775,7 @@ window.FEASTIFY_DATA = {
     },
     {
       quote:
-        'Ordered Iftar Samosas, Dahi Bhallay, Rooh Afza, and Gajar ka Halwa for our family gathering. Everything arrived crisp, chilled, and on time.',
+        'Ordered Iftar Samosas, Dahi Bhallay, Sweet Lassi, and Gajar ka Halwa for our family gathering. Everything arrived crisp, chilled, and on time.',
       author: 'Bilal Siddiqui',
       role: 'Ramzan & Weekend Patron'
     },
