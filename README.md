@@ -5,10 +5,11 @@ A responsive delivery-only static website for **Feastify Cloud Kitchen**, styled
 ## Pages & Categories
 
 - **`index.html`** — Cloud Kitchen home with category cards, quick-order featured dishes, delivery & payment promise, and customer reviews.
-- **`desi-handi.html`** — Desi & Handi menu featuring Mutton (`Shahi Mutton Handi`, `Peshawari Mutton Karahi`), Nihari (`Nawab Special Nihari`, `Maghaz Mutton Nihari`), Biryani (`Royal Dum Biryani`, `Sindhi Mutton Biryani`), and Daal Mash (`Shahi Daal Mash Tarka`).
-- **`fast-food.html`** — Fast Food menu featuring Zinger Burgers (`Feastify Crunch Zinger Burger`, `Royal Fiery Zinger Burger`) and Fries (`Golden Masala Fries`, `Loaded Cheese & Zinger Fries`).
-- **`sweets.html`** — Sweets menu featuring `Desi Ghee Gajar ka Halwa` and `Shahi Lab-e-Shireen`.
-- **`breads-drinks.html`** — Breads & Drinks menu featuring `Roghni Naan`, `Garlic Butter Naan`, `Khamiri Tandoori Roti`, and chilled `Cold Drink` options.
+- **`ramzan.html`** — Ramzan (Iftar & Sehri) menu featuring `Samosa`, `Pakora`, `Dahi Bhallay / Dahi Baray`, `Chana Chaat`, `Fruit Chaat`, `Mixed Vegetable Pakoray`, `Spring Rolls`, `Rooh Afza / Sharbat`, `Paratha`, and `Lassi`.
+- **`desi-handi.html`** — Desi & Handi menu featuring Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, Daal Mash, Seekh Kabab, Chapli Kabab, Shami Kabab, Chicken Tikka, Malai Boti, and Sajji.
+- **`fast-food.html`** — Fast Food menu featuring Zinger Burgers, `Karachi Anda Shami Bun Kabab`, `Crispy Lahori Gol Gappay`, and Fries.
+- **`sweets.html`** — Sweets menu featuring `Desi Ghee Gajar ka Halwa`, `Warm Khoya Gulab Jamun`, `Crispy Desi Ghee Jalebi`, `Zafrani Matka Kheer`, `Pistachio Royal Ras Malai`, and `Shahi Lab-e-Shireen`.
+- **`breads-drinks.html`** — Breads & Drinks menu featuring `Classic Tandoori Naan`, `Roghni Naan`, `Garlic Butter Naan`, `Khamiri Tandoori Roti`, and chilled `Cold Drink` options.
 - **`checkout.html`** — Cart summary, distance-based delivery calculator, advance payment selection (`Easypaisa`, `JazzCash`, `Bank Account Transfer`), payment confirmation screenshot upload, and Owner/Admin Payment Verification.
 
 ## Delivery Distance & Free Delivery Rules (PKR)
@@ -30,9 +31,10 @@ A responsive delivery-only static website for **Feastify Cloud Kitchen**, styled
 ```text
 feastify-website/
 ├── index.html          # Cloud Kitchen home & category overview
-├── desi-handi.html     # Mutton, Nihari, Biryani & Daal Mash
-├── fast-food.html      # Zinger Burgers & Fries
-├── sweets.html         # Gajar ka Halwa & Lab-e-Shireen
+├── ramzan.html         # Ramzan Iftar & Sehri specials
+├── desi-handi.html     # Handi, Karahi, Nihari, Paye, Korma, Biryani, Pulao, BBQ & Daal Mash
+├── fast-food.html      # Zinger Burgers, Bun Kabab, Gol Gappay & Fries
+├── sweets.html         # Gajar ka Halwa, Gulab Jamun, Jalebi, Kheer, Ras Malai & Lab-e-Shireen
 ├── breads-drinks.html  # Breads & Cold Drinks
 ├── checkout.html       # Cart summary, distance rules, payment & screenshot verification
 ├── css/
@@ -40,6 +42,6 @@ feastify-website/
 ├── js/
 │   ├── data.js         # Food catalog & delivery reviews
 │   └── app.js          # localStorage cart, distance rules, account switcher & receipt verification
-├── images/             # Food visual assets
+├── images/             # Brand logo, dish photos & local food visual assets
 └── README.md
 ```

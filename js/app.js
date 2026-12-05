@@ -140,6 +140,48 @@
     return DATA.menuItems.find((item) => item.id === id);
   }
 
+  function buildFallbackDishSvg(title, subtitle) {
+    const safeTitle = escapeHTML(title || 'Feastify Dish').slice(0, 34);
+    const safeSub = escapeHTML(subtitle || 'Cloud Kitchen').slice(0, 28);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="${safeTitle}">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#640d1a"/>
+          <stop offset="100%" stop-color="#2b0c11"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="540" fill="url(#bg)"/>
+      <circle cx="400" cy="245" r="148" fill="#d99b26" opacity="0.2"/>
+      <circle cx="400" cy="245" r="120" fill="#fbf8f1" stroke="#d99b26" stroke-width="6"/>
+      <circle cx="400" cy="245" r="96" fill="#8b1526" opacity="0.12"/>
+      <text x="400" y="228" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#640d1a">${safeTitle}</text>
+      <text x="400" y="266" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#b37b14">${safeSub}</text>
+      <text x="400" y="455" text-anchor="middle" font-family="sans-serif" font-size="15" letter-spacing="3" fill="#f0c46c">FEASTIFY CLOUD KITCHEN</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  function applyImageFallback(img) {
+    if (!img || img.dataset.fallbackApplied === 'true') return;
+    img.dataset.fallbackApplied = 'true';
+    const title = img.dataset.fallbackTitle || img.alt || 'Feastify Dish';
+    const sub = img.dataset.fallbackSub || 'Freshly Prepared';
+    img.src = buildFallbackDishSvg(title, sub);
+  }
+
+  function initImageFallbacks() {
+    document.addEventListener(
+      'error',
+      (event) => {
+        const target = event.target;
+        if (target && target.tagName === 'IMG') {
+          applyImageFallback(target);
+        }
+      },
+      true
+    );
+  }
+
   /* ------------------------------------------------------------------------
      Distance-Based Delivery Fee & Free Delivery Rules
      ------------------------------------------------------------------------ */
@@ -328,7 +370,7 @@
   function buildCartItemHTML(item, qty) {
     return `
       <div class="cart-item" data-id="${escapeHTML(item.id)}">
-        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" />
+        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" data-fallback-title="${escapeHTML(item.name)}" data-fallback-sub="${escapeHTML(item.categoryLabel)}" />
         <div>
           <div class="cart-item-title">${escapeHTML(item.name)}</div>
           <div class="cart-item-price">${formatPKR(item.price)} &times; ${qty} = <strong>${formatPKR(item.price * qty)}</strong></div>
@@ -409,8 +451,8 @@
       body.innerHTML = `
         <div class="cart-empty">
           <h3>Your delivery cart is empty</h3>
-          <p>Add hot Desi &amp; Handi dishes, Zinger Burgers, Sweets, or fresh Tandoor Breads.</p>
-          <a href="desi-handi.html" class="btn btn-outline btn-sm">Explore Desi &amp; Handi</a>
+          <p>Add Ramzan Iftar &amp; Sehri specials, Desi &amp; Handi dishes, Zinger Burgers, Sweets, or fresh Tandoor Breads.</p>
+          <a href="ramzan.html" class="btn btn-outline btn-sm">Explore Ramzan Menu</a>
         </div>
       `;
       return;
@@ -500,7 +542,7 @@
     return `
       <article class="dish-card">
         <div class="dish-media">
-          <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" />
+          <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" data-fallback-title="${escapeHTML(item.name)}" data-fallback-sub="${escapeHTML(item.categoryLabel)}" loading="lazy" />
           <span class="dish-category-badge">${escapeHTML(item.categoryLabel)}</span>
           <span class="dish-tag-badge">${escapeHTML(item.tag)}</span>
         </div>
@@ -537,7 +579,7 @@
           (cat) => `
           <a href="${escapeHTML(cat.page)}" class="category-tile">
             <div class="category-tile-media">
-              <img src="${escapeHTML(cat.image)}" alt="${escapeHTML(cat.label)}" loading="lazy" />
+              <img src="${escapeHTML(cat.image)}" alt="${escapeHTML(cat.label)}" data-fallback-title="${escapeHTML(cat.label)}" data-fallback-sub="Feastify Menu" loading="lazy" />
             </div>
             <div class="category-tile-body">
               <div>
@@ -1120,6 +1162,7 @@
      ------------------------------------------------------------------------ */
 
   document.addEventListener('DOMContentLoaded', () => {
+    initImageFallbacks();
     initMobileMenu();
     initCartControls();
     initHomePage();
