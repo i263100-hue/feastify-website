@@ -9,20 +9,21 @@ A responsive delivery-only static website for **Feastify Cloud Kitchen**, styled
 - **`fast-food.html`** — Fast Food menu featuring Zinger Burgers (`Feastify Crunch Zinger Burger`, `Royal Fiery Zinger Burger`) and Fries (`Golden Masala Fries`, `Loaded Cheese & Zinger Fries`).
 - **`sweets.html`** — Sweets menu featuring `Desi Ghee Gajar ka Halwa` and `Shahi Lab-e-Shireen`.
 - **`breads-drinks.html`** — Breads & Drinks menu featuring `Roghni Naan`, `Garlic Butter Naan`, `Khamiri Tandoori Roti`, and chilled `Cold Drink` options.
-- **`checkout.html`** — Cart summary, distance-based delivery calculator, advance payment submission, and manual Owner/Admin Payment Verification control.
+- **`checkout.html`** — Cart summary, distance-based delivery calculator, advance payment selection (`Easypaisa`, `JazzCash`, `Bank Account Transfer`), payment confirmation screenshot upload, and Owner/Admin Payment Verification.
 
 ## Delivery Distance & Free Delivery Rules (PKR)
 
-- **0 – 10 km**: Free Delivery when food subtotal is **above Rs. 2,500** (`> Rs. 2,500`); otherwise **Rs. 150**.
-- **10.1 – 20 km**: Free Delivery when food subtotal is **Rs. 5,000 or more** (`>= Rs. 5,000`); otherwise **Rs. 300**.
-- **20.1 – 30 km**: Free Delivery when food subtotal is **Rs. 5,000 or more** (`>= Rs. 5,000`); otherwise **Rs. 500**.
-- **Over 30 km**: Delivery is unavailable and checkout/order placement is blocked with a clear notice.
+- **0 – 10 km**: Free above Rs. 2,500 (otherwise Rs. 150)
+- **10 – 20 km**: Free on Rs. 5,000+ (otherwise Rs. 300)
+- **20 – 30 km**: Free on Rs. 5,000+ (otherwise Rs. 500)
+- **Over 30 km**: Delivery not available (order placement is blocked with a clear notice)
 
-## Advance Payment & Manual Owner Verification
+## Advance Payment, Screenshot Upload & Owner Verification
 
-- Orders require **advance payment** (`Bank Transfer (IBFT)`, `JazzCash / Easypaisa`, or `Credit / Debit Card`) with a payment reference / transaction ID.
-- Submitting payment sets the order status in `localStorage` (`feastify_active_order_v1`) to **`Pending Payment Verification`** (not immediately dispatched) and displays the policy notice: **`Food cannot be returned after payment.`**
-- An **Owner / Admin Payment Verification** control lets the owner manually confirm that payment has been received, which updates the status and displays: **`Rider is on the way`**.
+- Customers choose one of **Easypaisa**, **JazzCash**, or **Bank Account Transfer** to view the corresponding Feastify payment account details.
+- A required **Upload Payment Confirmation Screenshot** (`<input type="file" accept="image/*">`) with instant image preview blocks order submission until a receipt image is attached.
+- Upon submission, the order and screenshot preview are saved in `localStorage` (`feastify_active_order_v1`) with status **`Pending Payment Verification`** and the policy notice: **`Food cannot be returned after payment.`**
+- The **Owner / Admin Payment Verification** panel displays the customer's uploaded receipt screenshot so the owner can verify payment received, updating the status to **`Rider is on the way`**.
 
 ## Project Structure
 
@@ -33,12 +34,12 @@ feastify-website/
 ├── fast-food.html      # Zinger Burgers & Fries
 ├── sweets.html         # Gajar ka Halwa & Lab-e-Shireen
 ├── breads-drinks.html  # Breads & Cold Drinks
-├── checkout.html       # Cart summary, distance rules, payment & owner verification
+├── checkout.html       # Cart summary, distance rules, payment & screenshot verification
 ├── css/
-│   └── styles.css      # Theme variables, responsive layout & verification UI
+│   └── styles.css      # Theme variables, responsive layout & payment card UI
 ├── js/
 │   ├── data.js         # Food catalog & delivery reviews
-│   └── app.js          # localStorage cart, distance rules, advance payment & verification
+│   └── app.js          # localStorage cart, distance rules, account switcher & receipt verification
 ├── images/             # Food visual assets
 └── README.md
 ```

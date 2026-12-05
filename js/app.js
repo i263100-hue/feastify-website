@@ -11,6 +11,32 @@
   const STORAGE_ORDER_KEY = 'feastify_active_order_v1';
   const NO_RETURN_NOTICE = 'Food cannot be returned after payment.';
 
+  const PAYMENT_ACCOUNTS = {
+    Easypaisa: {
+      title: 'Easypaisa Payment Details',
+      fields: [
+        { label: 'Account Title / Name', value: 'Feastify Cloud Kitchen' },
+        { label: 'Easypaisa Account Number', value: '0300-1234567' }
+      ]
+    },
+    JazzCash: {
+      title: 'JazzCash Payment Details',
+      fields: [
+        { label: 'Account Title / Name', value: 'Feastify Cloud Kitchen' },
+        { label: 'JazzCash Account Number', value: '0301-7654321' }
+      ]
+    },
+    'Bank Account Transfer': {
+      title: 'Bank Account Transfer Details',
+      fields: [
+        { label: 'Bank Name', value: 'Meezan Bank' },
+        { label: 'Account Number', value: '01020104567890' },
+        { label: 'IBAN Number', value: 'PK36MEZN0001020104567890' },
+        { label: 'Account Holder Name', value: 'Feastify Cloud Kitchen' }
+      ]
+    }
+  };
+
   const DATA = window.FEASTIFY_DATA || {
     categories: [],
     menuItems: [],
@@ -21,6 +47,7 @@
     cart: loadCart(),
     distanceKm: loadDistance(),
     activeOrder: loadActiveOrder(),
+    uploadedScreenshot: null,
     activeSubcategory: 'All',
     searchQuery: ''
   };
@@ -155,8 +182,8 @@
           distance <= 10
             ? '0 - 10 km'
             : distance <= 20
-              ? '10.1 - 20 km'
-              : '20.1 - 30 km',
+              ? '10 - 20 km'
+              : '20 - 30 km',
         freeMessage: '',
         blockMessage: ''
       };
@@ -178,7 +205,7 @@
       };
     }
 
-    // Rule 2: More than 10 km up to 20 km (10.1 - 20 km)
+    // Rule 2: 10 - 20 km
     if (distance <= 20) {
       const isFree = subtotal >= 5000;
       return {
@@ -186,24 +213,24 @@
         isBlocked: false,
         deliveryFee: isFree ? 0 : 300,
         isFreeDelivery: isFree,
-        tierLabel: '10.1 - 20 km',
+        tierLabel: '10 - 20 km',
         freeMessage: isFree
-          ? 'Free Delivery Unlocked! (Orders of Rs. 5,000+ for 10.1 - 20 km)'
+          ? 'Free Delivery Unlocked! (Orders of Rs. 5,000+ for 10 - 20 km)'
           : '',
         blockMessage: ''
       };
     }
 
-    // Rule 3: More than 20 km up to 30 km (20.1 - 30 km)
+    // Rule 3: 20 - 30 km
     const isFree = subtotal >= 5000;
     return {
       isValid: true,
       isBlocked: false,
       deliveryFee: isFree ? 0 : 500,
       isFreeDelivery: isFree,
-      tierLabel: '20.1 - 30 km',
+      tierLabel: '20 - 30 km',
       freeMessage: isFree
-        ? 'Free Delivery Unlocked! (Orders of Rs. 5,000+ for 20.1 - 30 km)'
+        ? 'Free Delivery Unlocked! (Orders of Rs. 5,000+ for 20 - 30 km)'
         : '',
       blockMessage: ''
     };
@@ -646,6 +673,66 @@
      Checkout, Distance Rules & Manual Owner Verification (checkout.html)
      ------------------------------------------------------------------------ */
 
+  function renderPaymentAccountDetails(method) {
+    const container = document.getElementById('paymentAccountDetails');
+    if (!container) return;
+
+    const info = PAYMENT_ACCOUNTS[method] || PAYMENT_ACCOUNTS.Easypaisa;
+    container.innerHTML = `
+      <h3>${escapeHTML(info.title)}</h3>
+      <div class="account-details-list">
+        ${info.fields
+          .map(
+            (field) => `
+            <div class="account-detail-item">
+              <strong>${escapeHTML(field.label)}</strong>
+              <span>${escapeHTML(field.value)}</span>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  function compressImageToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Failed to read image file.'));
+      reader.onload = () => {
+        const rawDataUrl = reader.result;
+        const img = new Image();
+        img.onerror = () => resolve(rawDataUrl);
+        img.onload = () => {
+          try {
+            const maxDim = 900;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              const scale = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              resolve(rawDataUrl);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          } catch (err) {
+            resolve(rawDataUrl);
+          }
+        };
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function renderOrderConfirmationPanel() {
     const confirmationBox = document.getElementById('paymentConfirmation');
     if (!confirmationBox) return;
@@ -661,6 +748,19 @@
     const itemsSummary = (order.items || [])
       .map((i) => `${escapeHTML(i.name)} &times; ${i.qty}`)
       .join(', ');
+
+    const receiptHTML = order.screenshotDataUrl
+      ? `
+        <div class="owner-receipt-box">
+          <strong>Customer Payment Confirmation Screenshot (${escapeHTML(order.screenshotName || 'Receipt')})</strong>
+          <img
+            src="${escapeHTML(order.screenshotDataUrl)}"
+            alt="Uploaded payment confirmation screenshot for order ${escapeHTML(order.orderId)}"
+            class="screenshot-preview-img"
+          />
+        </div>
+      `
+      : '';
 
     confirmationBox.innerHTML = `
       <span class="status-pill ${isVerified ? 'verified' : 'pending'}">
@@ -679,7 +779,7 @@
               '. Our owner has verified receipt of your advance payment and handed your order to the rider.'
             : 'Thank you, ' +
               escapeHTML(order.customerName) +
-              '. Your advance payment details have been submitted and are awaiting owner verification before order dispatch.'
+              '. Your payment confirmation screenshot has been submitted and is awaiting owner verification before order dispatch.'
         }
       </p>
 
@@ -695,7 +795,7 @@
         <div><strong>Advance Payment:</strong> ${formatPKR(order.total)}</div>
         <div><strong>Delivery Distance:</strong> ${escapeHTML(order.distanceKm)} km (${escapeHTML(order.tierLabel)})</div>
         <div><strong>Payment Method:</strong> ${escapeHTML(order.paymentMethod)}</div>
-        <div><strong>Payment Ref / TID:</strong> ${escapeHTML(order.paymentReference)}</div>
+        <div><strong>Reference / TID:</strong> ${escapeHTML(order.paymentReference || 'Attached via Screenshot')}</div>
         <div class="full"><strong>Items:</strong> ${itemsSummary}</div>
         <div class="full"><strong>Delivery Address:</strong> ${escapeHTML(order.deliveryAddress)} (${escapeHTML(order.customerPhone)})</div>
       </div>
@@ -710,9 +810,10 @@
           ${
             isVerified
               ? 'Payment receipt has been manually confirmed by the owner. Dispatch status is live.'
-              : 'Owner check: Verify that the advance payment reference above has settled in the Feastify account before releasing the rider.'
+              : 'Owner check: Inspect the customer payment confirmation screenshot below and confirm that payment has arrived before releasing the rider.'
           }
         </p>
+        ${receiptHTML}
         <div class="owner-actions">
           ${
             isVerified
@@ -813,6 +914,82 @@
 
     const distanceInput = document.getElementById('deliveryDistance');
     const confirmationBox = document.getElementById('paymentConfirmation');
+    const paymentMethodGroup = document.getElementById('paymentMethodGroup');
+    const screenshotInput = document.getElementById('paymentScreenshot');
+    const screenshotPreviewWrap = document.getElementById('screenshotPreviewWrap');
+    const screenshotPreviewImg = document.getElementById('screenshotPreviewImg');
+    const screenshotStatus = document.getElementById('screenshotStatus');
+    const screenshotError = document.getElementById('screenshotError');
+
+    function resetScreenshotUI() {
+      state.uploadedScreenshot = null;
+      if (screenshotInput) screenshotInput.value = '';
+      if (screenshotPreviewWrap) screenshotPreviewWrap.hidden = true;
+      if (screenshotPreviewImg) screenshotPreviewImg.src = '';
+      if (screenshotStatus) {
+        screenshotStatus.textContent =
+          'Required: Attach your payment receipt screenshot before submitting your order.';
+      }
+      if (screenshotError) {
+        screenshotError.hidden = true;
+        screenshotError.textContent = '';
+      }
+    }
+
+    const initialChecked = form.querySelector('input[name="paymentMethod"]:checked');
+    renderPaymentAccountDetails(initialChecked ? initialChecked.value : 'Easypaisa');
+
+    if (paymentMethodGroup) {
+      paymentMethodGroup.addEventListener('change', (event) => {
+        const radio = event.target.closest('input[name="paymentMethod"]');
+        if (radio) {
+          renderPaymentAccountDetails(radio.value);
+        }
+      });
+    }
+
+    if (screenshotInput) {
+      screenshotInput.addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          resetScreenshotUI();
+          return;
+        }
+        if (!file.type.startsWith('image/')) {
+          resetScreenshotUI();
+          if (screenshotError) {
+            screenshotError.textContent =
+              'Please select a valid image file (PNG, JPG, WebP) for your payment confirmation screenshot.';
+            screenshotError.hidden = false;
+          }
+          return;
+        }
+
+        try {
+          const dataUrl = await compressImageToDataUrl(file);
+          state.uploadedScreenshot = {
+            name: file.name,
+            dataUrl
+          };
+          if (screenshotPreviewImg) screenshotPreviewImg.src = dataUrl;
+          if (screenshotPreviewWrap) screenshotPreviewWrap.hidden = false;
+          if (screenshotStatus) {
+            screenshotStatus.textContent = `Screenshot attached: ${file.name}`;
+          }
+          if (screenshotError) {
+            screenshotError.hidden = true;
+            screenshotError.textContent = '';
+          }
+        } catch (err) {
+          resetScreenshotUI();
+          if (screenshotError) {
+            screenshotError.textContent =
+              'Could not read the selected image. Please try another screenshot.';
+            screenshotError.hidden = false;
+          }
+        }
+      });
+    }
 
     if (distanceInput) {
       distanceInput.value = String(state.distanceKm);
@@ -853,6 +1030,17 @@
         return;
       }
 
+      if (!state.uploadedScreenshot || !state.uploadedScreenshot.dataUrl) {
+        if (screenshotError) {
+          screenshotError.textContent =
+            'Payment confirmation screenshot is required before submitting your order.';
+          screenshotError.hidden = false;
+        }
+        showToast('Please upload your payment confirmation screenshot');
+        if (screenshotInput) screenshotInput.focus();
+        return;
+      }
+
       const customerName =
         document.getElementById('customerName')?.value.trim() || 'Guest';
       const customerPhone =
@@ -863,7 +1051,7 @@
         document.getElementById('paymentReference')?.value.trim() || '';
       const paymentMethod =
         form.querySelector('input[name="paymentMethod"]:checked')?.value ||
-        'Bank Transfer (IBFT)';
+        'Easypaisa';
 
       const snapshotItems = state.cart
         .map((entry) => {
@@ -883,6 +1071,8 @@
         tierLabel: delivery.tierLabel,
         paymentMethod,
         paymentReference,
+        screenshotName: state.uploadedScreenshot.name,
+        screenshotDataUrl: state.uploadedScreenshot.dataUrl,
         items: snapshotItems,
         subtotal,
         deliveryFee,
@@ -894,8 +1084,10 @@
       saveActiveOrder(newOrder);
       state.cart = [];
       saveCart();
-      syncAllCartViews();
+      resetScreenshotUI();
       form.reset();
+      renderPaymentAccountDetails('Easypaisa');
+      syncAllCartViews();
       showToast(`Advance payment submitted (${newOrder.orderId})`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });

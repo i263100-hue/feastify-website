@@ -96,31 +96,54 @@
                 </div>
 
                 <div class="form-group full">
-                  <label>Advance Payment Method (Required Before Dispatch)</label>
-                  <div class="payment-methods">
+                  <label>Payment Method (Select One)</label>
+                  <div class="payment-methods" id="paymentMethodGroup">
                     <label class="payment-option">
-                      <input type="radio" name="paymentMethod" value="Bank Transfer (IBFT)" checked />
-                      <span>Bank Transfer (IBFT)</span>
+                      <input type="radio" name="paymentMethod" value="Easypaisa" checked />
+                      <span>Easypaisa</span>
                     </label>
                     <label class="payment-option">
-                      <input type="radio" name="paymentMethod" value="JazzCash / Easypaisa" />
-                      <span>JazzCash / Easypaisa</span>
+                      <input type="radio" name="paymentMethod" value="JazzCash" />
+                      <span>JazzCash</span>
                     </label>
                     <label class="payment-option">
-                      <input type="radio" name="paymentMethod" value="Credit / Debit Card" />
-                      <span>Advance Card</span>
+                      <input type="radio" name="paymentMethod" value="Bank Account Transfer" />
+                      <span>Bank Account Transfer</span>
                     </label>
                   </div>
                 </div>
 
                 <div class="form-group full">
-                  <label for="paymentReference">Advance Payment Reference / Transaction ID</label>
+                  <div class="payment-account-card" id="paymentAccountDetails" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group full">
+                  <label for="paymentScreenshot">Upload Payment Confirmation Screenshot</label>
+                  <div class="screenshot-upload-box">
+                    <input
+                      type="file"
+                      id="paymentScreenshot"
+                      class="form-control"
+                      accept="image/*"
+                      required
+                    />
+                    <span class="screenshot-hint" id="screenshotStatus">
+                      Required: Attach your payment receipt screenshot before submitting your order.
+                    </span>
+                    <div class="screenshot-preview-wrap" id="screenshotPreviewWrap" hidden>
+                      <img id="screenshotPreviewImg" class="screenshot-preview-img" src="" alt="Payment confirmation screenshot preview" />
+                    </div>
+                  </div>
+                  <div class="status-banner blocked" id="screenshotError" hidden role="alert"></div>
+                </div>
+
+                <div class="form-group full">
+                  <label for="paymentReference">Transaction ID / Reference (Optional)</label>
                   <input
                     type="text"
                     id="paymentReference"
                     class="form-control"
-                    placeholder="e.g., TXN-849201 or Bank IBFT Reference"
-                    required
+                    placeholder="e.g., TID-849201 (optional if visible in screenshot)"
                   />
                 </div>
 
@@ -166,8 +189,8 @@
               <strong>Distance &amp; Free Delivery Rules</strong>
               <ul>
                 <li>0 &ndash; 10 km: Free above Rs. 2,500 (otherwise Rs. 150)</li>
-                <li>10.1 &ndash; 20 km: Free on Rs. 5,000+ (otherwise Rs. 300)</li>
-                <li>20.1 &ndash; 30 km: Free on Rs. 5,000+ (otherwise Rs. 500)</li>
+                <li>10 &ndash; 20 km: Free on Rs. 5,000+ (otherwise Rs. 300)</li>
+                <li>20 &ndash; 30 km: Free on Rs. 5,000+ (otherwise Rs. 500)</li>
                 <li>Over 30 km: Delivery not available</li>
               </ul>
             </div>
