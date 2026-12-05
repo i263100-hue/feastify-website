@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast Food — Feastify Cloud Kitchen</title>
+  <meta name="description" content="Order Feastify Crunch Zinger Burgers, Royal Fiery Zingers, Golden Masala Fries, and Loaded Cheese Fries delivered fresh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-category="fast-food">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="Feastify Cloud Kitchen Home">
+        <span class="brand-mark">F</span>
+        <span class="brand-text">
+          <span class="brand-name">Feastify</span>
+          <span class="brand-tag">Cloud Kitchen</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="desi-handi.html">Desi &amp; Handi</a></li>
+          <li><a href="fast-food.html" class="active">Fast Food</a></li>
+          <li><a href="sweets.html">Sweets</a></li>
+          <li><a href="breads-drinks.html">Breads &amp; Drinks</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Open delivery cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Cloud Kitchen Category</span>
+        <h1 class="section-title">Fast Food</h1>
+        <p>
+          Golden double-crunch Zinger Burgers in toasted brioche buns, Masala Fries, and Loaded Cheese &amp; Zinger Fries cooked fresh on dispatch.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="category-toolbar">
+          <div class="filter-pills" id="subcategoryFilters" role="tablist" aria-label="Filter Fast Food dishes"></div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <label for="categorySearch" class="sr-only">Search Fast Food dishes</label>
+            <input type="search" id="categorySearch" class="search-input" placeholder="Search Zinger Burgers or Fries..." />
+          </div>
+        </div>
+
+        <div class="menu-grid" id="categoryMenuGrid"></div>
+
+        <div class="empty-state" id="categoryEmpty" hidden>
+          <h3>No Fast Food items matched</h3>
+          <p>Reset your filter or search query to view all Zinger Burgers and Fries.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="resetCategoryBtn">Show All Fast Food</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark">F</span>
+            <span class="brand-text">
+              <span class="brand-name">Feastify</span>
+              <span class="brand-tag">Cloud Kitchen</span>
+            </span>
+          </div>
+          <p>Delivery-only cloud kitchen crafting fresh Desi &amp; Handi dishes, crispy fast food, sweets, and tandoor breads &amp; cold drinks.</p>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="desi-handi.html">Desi &amp; Handi</a></li>
+            <li><a href="fast-food.html">Fast Food</a></li>
+            <li><a href="sweets.html">Sweets</a></li>
+            <li><a href="breads-drinks.html">Breads &amp; Drinks</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ordering</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="checkout.html">Cart &amp; Checkout</a></li>
+            <li><span>Free Delivery: Rs. 3,500+</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Dispatch Hub</h4>
+          <ul class="footer-links">
+            <li>Gulberg Central Kitchen, Lahore</li>
+            <li>Delivery Hours: 12:00 PM &ndash; 2:00 AM</li>
+            <li>orders@feastify.example</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Feastify Cloud Kitchen. Delivery Only.</span>
+        <span>Food cannot be returned after payment.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your Delivery Cart">
+    <div class="cart-header">
+      <h2>Your Delivery Cart</h2>
+      <button type="button" class="cart-close" id="cartClose" aria-label="Close cart drawer">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer">
+      <div class="cart-summary-rows">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
+        <div class="summary-row"><span>Delivery Fee</span><span id="cartFee">Rs. 0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+      </div>
+      <div class="cart-actions">
+        <a href="checkout.html" class="btn btn-primary" id="cartCheckoutLink">Proceed to Checkout</a>
+        <button type="button" class="btn btn-outline btn-sm" id="clearCartBtn">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

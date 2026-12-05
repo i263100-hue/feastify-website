@@ -1,26 +1,26 @@
 /**
- * Feastify Restaurant & Hotel — Interactive Application Logic
- * Handles shared navigation, localStorage cart persistence, menu filtering/search,
- * featured home sections, and table/suite reservations.
+ * Feastify Cloud Kitchen — Interactive Application Logic
+ * Handles shared navigation, localStorage cart persistence, category page filtering,
+ * home quick preview, and checkout payment confirmation.
  */
 (function () {
   'use strict';
 
   const STORAGE_CART_KEY = 'feastify_cart_v1';
-  const STORAGE_MODE_KEY = 'feastify_order_mode_v1';
+  const DELIVERY_FEE = 150;
+  const FREE_DELIVERY_THRESHOLD = 3500;
+  const NO_RETURN_NOTICE = 'Food cannot be returned after payment.';
+
   const DATA = window.FEASTIFY_DATA || {
     categories: [],
     menuItems: [],
-    hotelSuites: [],
     testimonials: []
   };
 
   const state = {
     cart: loadCart(),
-    orderMode: loadOrderMode(),
-    activeCategory: 'all',
-    searchQuery: '',
-    sortBy: 'featured'
+    activeSubcategory: 'All',
+    searchQuery: ''
   };
 
   /* ------------------------------------------------------------------------
@@ -31,7 +31,14 @@
     try {
       const raw = localStorage.getItem(STORAGE_CART_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(
+        (entry) =>
+          entry &&
+          typeof entry.id === 'string' &&
+          Number.isFinite(entry.qty) &&
+          entry.qty > 0
+      );
     } catch (err) {
       return [];
     }
@@ -42,23 +49,6 @@
       localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
     } catch (err) {
       // Ignore storage quota errors gracefully
-    }
-  }
-
-  function loadOrderMode() {
-    try {
-      return localStorage.getItem(STORAGE_MODE_KEY) || 'Delivery';
-    } catch (err) {
-      return 'Delivery';
-    }
-  }
-
-  function saveOrderMode(mode) {
-    state.orderMode = mode;
-    try {
-      localStorage.setItem(STORAGE_MODE_KEY, mode);
-    } catch (err) {
-      // Ignore storage errors
     }
   }
 
@@ -96,51 +86,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     Cart State Mutations & Rendering
+     Cart State Mutations & Shared UI Sync
      ------------------------------------------------------------------------ */
-
-  function addToCart(itemId) {
-    const item = findMenuItem(itemId);
-    if (!item) return;
-
-    const existing = state.cart.find((entry) => entry.id === itemId);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      state.cart.push({ id: item.id, qty: 1 });
-    }
-
-    saveCart();
-    renderCart();
-    hideCheckoutMessage();
-    showToast(`Added "${item.name}" to your order`);
-  }
-
-  function updateItemQty(itemId, delta) {
-    const idx = state.cart.findIndex((entry) => entry.id === itemId);
-    if (idx === -1) return;
-
-    state.cart[idx].qty += delta;
-    if (state.cart[idx].qty <= 0) {
-      state.cart.splice(idx, 1);
-    }
-
-    saveCart();
-    renderCart();
-  }
-
-  function removeFromCart(itemId) {
-    state.cart = state.cart.filter((entry) => entry.id !== itemId);
-    saveCart();
-    renderCart();
-  }
-
-  function clearCart() {
-    state.cart = [];
-    saveCart();
-    renderCart();
-    hideCheckoutMessage();
-  }
 
   function getCartTotals() {
     let itemCount = 0;
@@ -154,61 +101,111 @@
     });
 
     const deliveryFee =
-      subtotal === 0 || state.orderMode !== 'Delivery' || subtotal >= 3500 ? 0 : 150;
+      subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
     const total = subtotal + deliveryFee;
 
     return { itemCount, subtotal, deliveryFee, total };
   }
 
-  function hideCheckoutMessage() {
-    const msg = document.getElementById('checkoutConfirmation');
-    if (msg) {
-      msg.classList.remove('show');
-      msg.textContent = '';
-    }
+  function syncAllCartViews() {
+    renderCartDrawer();
+    renderCheckoutPage();
   }
 
-  function renderCart() {
+  function addToCart(itemId) {
+    const item = findMenuItem(itemId);
+    if (!item) return;
+
+    const existing = state.cart.find((entry) => entry.id === itemId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.cart.push({ id: item.id, qty: 1 });
+    }
+
+    saveCart();
+    syncAllCartViews();
+    showToast(`Added "${item.name}" to your cart`);
+  }
+
+  function updateItemQty(itemId, delta) {
+    const idx = state.cart.findIndex((entry) => entry.id === itemId);
+    if (idx === -1) return;
+
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) {
+      state.cart.splice(idx, 1);
+    }
+
+    saveCart();
+    syncAllCartViews();
+  }
+
+  function removeFromCart(itemId) {
+    state.cart = state.cart.filter((entry) => entry.id !== itemId);
+    saveCart();
+    syncAllCartViews();
+  }
+
+  function clearCart() {
+    state.cart = [];
+    saveCart();
+    syncAllCartViews();
+  }
+
+  function buildCartItemHTML(item, qty) {
+    return `
+      <div class="cart-item" data-id="${escapeHTML(item.id)}">
+        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" />
+        <div>
+          <div class="cart-item-title">${escapeHTML(item.name)}</div>
+          <div class="cart-item-price">${formatPKR(item.price)} &times; ${qty} = <strong>${formatPKR(item.price * qty)}</strong></div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" data-cart-action="dec" data-id="${escapeHTML(item.id)}" aria-label="Decrease quantity of ${escapeHTML(item.name)}">&minus;</button>
+            <span class="qty-val">${qty}</span>
+            <button type="button" class="qty-btn" data-cart-action="inc" data-id="${escapeHTML(item.id)}" aria-label="Increase quantity of ${escapeHTML(item.name)}">+</button>
+          </div>
+        </div>
+        <button type="button" class="remove-btn" data-cart-action="remove" data-id="${escapeHTML(item.id)}">Remove</button>
+      </div>
+    `;
+  }
+
+  function renderCartDrawer() {
     const badge = document.getElementById('cartBadge');
     const body = document.getElementById('cartBody');
     const subtotalEl = document.getElementById('cartSubtotal');
     const feeEl = document.getElementById('cartFee');
     const totalEl = document.getElementById('cartTotal');
-    const checkoutBtn = document.getElementById('checkoutBtn');
+    const checkoutLink = document.getElementById('cartCheckoutLink');
     const clearBtn = document.getElementById('clearCartBtn');
 
     const { itemCount, subtotal, deliveryFee, total } = getCartTotals();
 
-    if (badge) {
-      badge.textContent = String(itemCount);
-    }
-
+    if (badge) badge.textContent = String(itemCount);
     if (subtotalEl) subtotalEl.textContent = formatPKR(subtotal);
     if (feeEl) {
       feeEl.textContent =
-        deliveryFee === 0
-          ? state.orderMode === 'Delivery' && subtotal >= 3500
-            ? 'Free (Rs. 3,500+)'
-            : 'Rs. 0'
+        subtotal >= FREE_DELIVERY_THRESHOLD
+          ? 'Free (Rs. 3,500+)'
           : formatPKR(deliveryFee);
     }
     if (totalEl) totalEl.textContent = formatPKR(total);
 
-    if (checkoutBtn) checkoutBtn.disabled = itemCount === 0;
     if (clearBtn) clearBtn.disabled = itemCount === 0;
-
-    document.querySelectorAll('.mode-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.mode === state.orderMode);
-    });
+    if (checkoutLink) {
+      checkoutLink.classList.toggle('disabled', itemCount === 0);
+      checkoutLink.setAttribute('aria-disabled', String(itemCount === 0));
+    }
 
     if (!body) return;
 
     if (state.cart.length === 0) {
       body.innerHTML = `
         <div class="cart-empty">
-          <h3>Your order tray is empty</h3>
-          <p>Explore our Desi &amp; Handi classics, crisp Fast Food, Royal Sweets, and fresh Tandoor Breads.</p>
-          <a href="menu.html" class="btn btn-outline btn-sm">Browse Full Menu</a>
+          <h3>Your delivery cart is empty</h3>
+          <p>Add hot Desi &amp; Handi dishes, Zinger Burgers, Sweets, or fresh Tandoor Breads.</p>
+          <a href="desi-handi.html" class="btn btn-outline btn-sm">Explore Desi &amp; Handi</a>
         </div>
       `;
       return;
@@ -217,22 +214,7 @@
     body.innerHTML = state.cart
       .map((entry) => {
         const item = findMenuItem(entry.id);
-        if (!item) return '';
-        return `
-          <div class="cart-item" data-id="${escapeHTML(item.id)}">
-            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" />
-            <div>
-              <div class="cart-item-title">${escapeHTML(item.name)}</div>
-              <div class="cart-item-price">${formatPKR(item.price)} &times; ${entry.qty} = <strong>${formatPKR(item.price * entry.qty)}</strong></div>
-              <div class="qty-controls">
-                <button type="button" class="qty-btn" data-action="dec" data-id="${escapeHTML(item.id)}" aria-label="Decrease quantity of ${escapeHTML(item.name)}">&minus;</button>
-                <span class="qty-val">${entry.qty}</span>
-                <button type="button" class="qty-btn" data-action="inc" data-id="${escapeHTML(item.id)}" aria-label="Increase quantity of ${escapeHTML(item.name)}">+</button>
-              </div>
-            </div>
-            <button type="button" class="remove-btn" data-action="remove" data-id="${escapeHTML(item.id)}">Remove</button>
-          </div>
-        `;
+        return item ? buildCartItemHTML(item, entry.qty) : '';
       })
       .join('');
   }
@@ -257,9 +239,7 @@
     const trigger = document.getElementById('cartTrigger');
     const closeBtn = document.getElementById('cartClose');
     const backdrop = document.getElementById('cartBackdrop');
-    const body = document.getElementById('cartBody');
     const clearBtn = document.getElementById('clearCartBtn');
-    const checkoutBtn = document.getElementById('checkoutBtn');
 
     if (trigger) trigger.addEventListener('click', openCartDrawer);
     if (closeBtn) closeBtn.addEventListener('click', closeCartDrawer);
@@ -269,54 +249,28 @@
       if (event.key === 'Escape') closeCartDrawer();
     });
 
-    if (body) {
-      body.addEventListener('click', (event) => {
-        const btn = event.target.closest('[data-action]');
-        if (!btn) return;
-        const { action, id } = btn.dataset;
-        if (action === 'inc') updateItemQty(id, 1);
-        if (action === 'dec') updateItemQty(id, -1);
-        if (action === 'remove') removeFromCart(id);
-      });
-    }
-
-    document.querySelectorAll('.mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        saveOrderMode(btn.dataset.mode);
-        renderCart();
-      });
-    });
-
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         clearCart();
-        showToast('Order cleared');
+        showToast('Cart cleared');
       });
     }
 
-    if (checkoutBtn) {
-      checkoutBtn.addEventListener('click', () => {
-        const { itemCount, total } = getCartTotals();
-        if (itemCount === 0) return;
-
-        const orderCode = 'FST-' + Math.floor(1000 + Math.random() * 9000);
-        const mode = state.orderMode;
-        clearCart();
-
-        const msg = document.getElementById('checkoutConfirmation');
-        if (msg) {
-          msg.textContent = `Order ${orderCode} confirmed for ${mode}! Total: ${formatPKR(total)}. Our Feastify kitchen is preparing your meal fresh.`;
-          msg.classList.add('show');
-        }
-        showToast(`Order ${orderCode} placed!`);
-      });
-    }
-
-    // Delegate "Add to Order" buttons anywhere on the page
+    // Delegate quantity, remove, and add-to-cart buttons globally (drawer + checkout + cards)
     document.addEventListener('click', (event) => {
       const addBtn = event.target.closest('[data-add-to-cart]');
-      if (!addBtn) return;
-      addToCart(addBtn.dataset.addToCart);
+      if (addBtn) {
+        addToCart(addBtn.dataset.addToCart);
+        return;
+      }
+
+      const actionBtn = event.target.closest('[data-cart-action]');
+      if (actionBtn) {
+        const { cartAction, id } = actionBtn.dataset;
+        if (cartAction === 'inc') updateItemQty(id, 1);
+        if (cartAction === 'dec') updateItemQty(id, -1);
+        if (cartAction === 'remove') removeFromCart(id);
+      }
     });
   }
 
@@ -345,7 +299,7 @@
               <small>${escapeHTML(item.unit)}</small>
             </div>
             <button type="button" class="btn btn-primary btn-sm" data-add-to-cart="${escapeHTML(item.id)}">
-              + Add to Order
+              + Add to Cart
             </button>
           </div>
         </div>
@@ -354,48 +308,36 @@
   }
 
   /* ------------------------------------------------------------------------
-     Home Page Initialization
+     Home Page (index.html)
      ------------------------------------------------------------------------ */
 
   function initHomePage() {
+    const categoryStrip = document.getElementById('categoryStrip');
+    if (categoryStrip) {
+      categoryStrip.innerHTML = DATA.categories
+        .map(
+          (cat) => `
+          <a href="${escapeHTML(cat.page)}" class="category-tile">
+            <div class="category-tile-media">
+              <img src="${escapeHTML(cat.image)}" alt="${escapeHTML(cat.label)}" loading="lazy" />
+            </div>
+            <div class="category-tile-body">
+              <div>
+                <h3>${escapeHTML(cat.label)}</h3>
+                <p>${escapeHTML(cat.summary)}</p>
+              </div>
+              <span class="category-link">Browse ${escapeHTML(cat.label)} &rarr;</span>
+            </div>
+          </a>
+        `
+        )
+        .join('');
+    }
+
     const featuredGrid = document.getElementById('featuredMenuGrid');
     if (featuredGrid) {
       const featured = DATA.menuItems.filter((item) => item.featured).slice(0, 6);
       featuredGrid.innerHTML = featured.map(renderDishCard).join('');
-    }
-
-    const suitesGrid = document.getElementById('suitesGrid');
-    if (suitesGrid) {
-      suitesGrid.innerHTML = DATA.hotelSuites
-        .map(
-          (suite) => `
-          <article class="suite-card">
-            <div>
-              <h3>${escapeHTML(suite.name)}</h3>
-              <div class="suite-rate">${escapeHTML(suite.rate)}</div>
-              <p>${escapeHTML(suite.description)}</p>
-              <div class="suite-perks">
-                ${suite.perks.map((perk) => `<span>${escapeHTML(perk)}</span>`).join('')}
-              </div>
-            </div>
-            <a href="#reservations" class="btn btn-outline btn-sm" data-book-suite="${escapeHTML(suite.name)}">
-              Reserve This Suite
-            </a>
-          </article>
-        `
-        )
-        .join('');
-
-      suitesGrid.addEventListener('click', (event) => {
-        const bookBtn = event.target.closest('[data-book-suite]');
-        if (!bookBtn) return;
-        const typeSelect = document.getElementById('resType');
-        const notesInput = document.getElementById('resNotes');
-        if (typeSelect) typeSelect.value = 'Hotel Suite Stay';
-        if (notesInput) {
-          notesInput.value = `Interested in ${bookBtn.dataset.bookSuite}.`;
-        }
-      });
     }
 
     const testimonialsGrid = document.getElementById('testimonialsGrid');
@@ -413,167 +355,210 @@
         )
         .join('');
     }
-
-    const resForm = document.getElementById('reservationForm');
-    if (resForm) {
-      const dateInput = document.getElementById('resDate');
-      if (dateInput && !dateInput.value) {
-        dateInput.value = new Date().toISOString().split('T')[0];
-      }
-
-      resForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const name = document.getElementById('resName')?.value.trim() || 'Guest';
-        const type = document.getElementById('resType')?.value || 'Table Reservation';
-        const guests = document.getElementById('resGuests')?.value || '2';
-        const date = document.getElementById('resDate')?.value || '';
-        const feedback = document.getElementById('resFeedback');
-
-        if (feedback) {
-          feedback.textContent = `Thank you, ${name}! Your ${type} request for ${guests} guest(s) on ${date} has been received. Our Feastify concierge will confirm shortly.`;
-          feedback.classList.add('show');
-        }
-        showToast('Reservation request submitted');
-        resForm.reset();
-        if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
-      });
-    }
   }
 
   /* ------------------------------------------------------------------------
-     Menu Page Initialization (Filters, Search & Sort)
+     Category Pages (desi-handi, fast-food, sweets, breads-drinks)
      ------------------------------------------------------------------------ */
 
-  function getFilteredMenuItems() {
-    const query = state.searchQuery.trim().toLowerCase();
+  function initCategoryPage() {
+    const categoryId = document.body.dataset.category;
+    const grid = document.getElementById('categoryMenuGrid');
+    if (!categoryId || !grid) return;
 
-    const filtered = DATA.menuItems.filter((item) => {
-      const matchesCat =
-        state.activeCategory === 'all' || item.category === state.activeCategory;
-      if (!matchesCat) return false;
-      if (!query) return true;
+    const categoryItems = DATA.menuItems.filter(
+      (item) => item.category === categoryId
+    );
+    const subcategories = [
+      'All',
+      ...Array.from(new Set(categoryItems.map((item) => item.subcategory)))
+    ];
 
-      const haystack = [
-        item.name,
-        item.categoryLabel,
-        item.subcategory,
-        item.description,
-        item.tag
-      ]
-        .join(' ')
-        .toLowerCase();
+    const filterContainer = document.getElementById('subcategoryFilters');
+    const searchInput = document.getElementById('categorySearch');
+    const emptyState = document.getElementById('categoryEmpty');
+    const resetBtn = document.getElementById('resetCategoryBtn');
 
-      return haystack.includes(query);
-    });
-
-    const sorted = [...filtered];
-    if (state.sortBy === 'price-asc') {
-      sorted.sort((a, b) => a.price - b.price);
-    } else if (state.sortBy === 'price-desc') {
-      sorted.sort((a, b) => b.price - a.price);
-    } else if (state.sortBy === 'name-asc') {
-      sorted.sort((a, b) => a.name.localeCompare(b.name));
-    } else {
-      sorted.sort((a, b) => Number(b.featured) - Number(a.featured));
+    function renderSubcategoryPills() {
+      if (!filterContainer) return;
+      filterContainer.innerHTML = subcategories
+        .map(
+          (sub) => `
+          <button
+            type="button"
+            class="filter-pill ${sub === state.activeSubcategory ? 'active' : ''}"
+            data-subcategory="${escapeHTML(sub)}"
+          >
+            ${escapeHTML(sub)}
+          </button>
+        `
+        )
+        .join('');
     }
 
-    return sorted;
-  }
+    function renderCategoryGrid() {
+      const query = state.searchQuery.trim().toLowerCase();
+      const filtered = categoryItems.filter((item) => {
+        const matchesSub =
+          state.activeSubcategory === 'All' ||
+          item.subcategory === state.activeSubcategory;
+        if (!matchesSub) return false;
+        if (!query) return true;
+        return [item.name, item.subcategory, item.description, item.tag]
+          .join(' ')
+          .toLowerCase()
+          .includes(query);
+      });
 
-  function renderMenuPageGrid() {
-    const grid = document.getElementById('menuGrid');
-    const countEl = document.getElementById('menuCount');
-    const emptyEl = document.getElementById('menuEmpty');
-    if (!grid) return;
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.hidden = false;
+        return;
+      }
 
-    const items = getFilteredMenuItems();
-
-    if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${DATA.menuItems.length} dishes`;
+      if (emptyState) emptyState.hidden = true;
+      grid.innerHTML = filtered.map(renderDishCard).join('');
     }
 
-    if (items.length === 0) {
-      grid.innerHTML = '';
-      if (emptyEl) emptyEl.hidden = false;
-      return;
-    }
-
-    if (emptyEl) emptyEl.hidden = true;
-    grid.innerHTML = items.map(renderDishCard).join('');
-  }
-
-  function renderCategoryFilters() {
-    const container = document.getElementById('categoryFilters');
-    if (!container) return;
-
-    container.innerHTML = DATA.categories
-      .map(
-        (cat) => `
-        <button
-          type="button"
-          class="filter-pill ${cat.id === state.activeCategory ? 'active' : ''}"
-          data-category="${escapeHTML(cat.id)}"
-        >
-          ${escapeHTML(cat.label)}
-        </button>
-      `
-      )
-      .join('');
-  }
-
-  function initMenuPage() {
-    const menuGrid = document.getElementById('menuGrid');
-    if (!menuGrid) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const initialCat = params.get('category');
-    if (initialCat && DATA.categories.some((c) => c.id === initialCat)) {
-      state.activeCategory = initialCat;
-    }
-
-    renderCategoryFilters();
-    renderMenuPageGrid();
-
-    const filterContainer = document.getElementById('categoryFilters');
-    const searchInput = document.getElementById('menuSearch');
-    const sortSelect = document.getElementById('menuSort');
-    const resetBtn = document.getElementById('resetFiltersBtn');
+    renderSubcategoryPills();
+    renderCategoryGrid();
 
     if (filterContainer) {
       filterContainer.addEventListener('click', (event) => {
-        const pill = event.target.closest('[data-category]');
+        const pill = event.target.closest('[data-subcategory]');
         if (!pill) return;
-        state.activeCategory = pill.dataset.category;
-        renderCategoryFilters();
-        renderMenuPageGrid();
+        state.activeSubcategory = pill.dataset.subcategory;
+        renderSubcategoryPills();
+        renderCategoryGrid();
       });
     }
 
     if (searchInput) {
       searchInput.addEventListener('input', (event) => {
         state.searchQuery = event.target.value;
-        renderMenuPageGrid();
-      });
-    }
-
-    if (sortSelect) {
-      sortSelect.addEventListener('change', (event) => {
-        state.sortBy = event.target.value;
-        renderMenuPageGrid();
+        renderCategoryGrid();
       });
     }
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        state.activeCategory = 'all';
+        state.activeSubcategory = 'All';
         state.searchQuery = '';
-        state.sortBy = 'featured';
         if (searchInput) searchInput.value = '';
-        if (sortSelect) sortSelect.value = 'featured';
-        renderCategoryFilters();
-        renderMenuPageGrid();
+        renderSubcategoryPills();
+        renderCategoryGrid();
       });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     Checkout & Payment Page (checkout.html)
+     ------------------------------------------------------------------------ */
+
+  function renderCheckoutPage() {
+    const itemsList = document.getElementById('checkoutItemsList');
+    if (!itemsList) return;
+
+    const emptyBox = document.getElementById('checkoutEmpty');
+    const layoutGrid = document.getElementById('checkoutLayout');
+    const summarySubtotal = document.getElementById('summarySubtotal');
+    const summaryDelivery = document.getElementById('summaryDelivery');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const payBtn = document.getElementById('payNowBtn');
+    const confirmationBox = document.getElementById('paymentConfirmation');
+
+    const isConfirmed = confirmationBox && !confirmationBox.hidden;
+    const { itemCount, subtotal, deliveryFee, total } = getCartTotals();
+
+    if (isConfirmed) {
+      if (layoutGrid) layoutGrid.hidden = true;
+      if (emptyBox) emptyBox.hidden = true;
+      return;
+    }
+
+    if (itemCount === 0) {
+      if (layoutGrid) layoutGrid.hidden = true;
+      if (emptyBox) emptyBox.hidden = false;
+      return;
+    }
+
+    if (layoutGrid) layoutGrid.hidden = false;
+    if (emptyBox) emptyBox.hidden = true;
+
+    itemsList.innerHTML = state.cart
+      .map((entry) => {
+        const item = findMenuItem(entry.id);
+        return item ? buildCartItemHTML(item, entry.qty) : '';
+      })
+      .join('');
+
+    if (summarySubtotal) summarySubtotal.textContent = formatPKR(subtotal);
+    if (summaryDelivery) {
+      summaryDelivery.textContent =
+        subtotal >= FREE_DELIVERY_THRESHOLD
+          ? 'Free (Rs. 3,500+)'
+          : formatPKR(deliveryFee);
+    }
+    if (summaryTotal) summaryTotal.textContent = formatPKR(total);
+    if (payBtn) payBtn.textContent = `Pay ${formatPKR(total)} & Confirm Order`;
+  }
+
+  function initCheckoutPage() {
+    const form = document.getElementById('checkoutForm');
+    if (!form) return;
+
+    renderCheckoutPage();
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const { itemCount, total } = getCartTotals();
+      if (itemCount === 0) return;
+
+      const customerName =
+        document.getElementById('customerName')?.value.trim() || 'Guest';
+      const customerPhone =
+        document.getElementById('customerPhone')?.value.trim() || '';
+      const deliveryAddress =
+        document.getElementById('deliveryAddress')?.value.trim() || '';
+      const paymentMethod =
+        form.querySelector('input[name="paymentMethod"]:checked')?.value ||
+        'Credit / Debit Card';
+
+      const orderId = 'FST-' + Math.floor(10000 + Math.random() * 90000);
+      const confirmationBox = document.getElementById('paymentConfirmation');
+      const layoutGrid = document.getElementById('checkoutLayout');
+
+      if (confirmationBox) {
+        confirmationBox.innerHTML = `
+          <span class="confirmation-badge">&#10003; Payment Confirmed</span>
+          <h2>Thank You, ${escapeHTML(customerName)}!</h2>
+          <p>Your Feastify Cloud Kitchen order is now being freshly prepared for delivery.</p>
+
+          <div class="confirmation-meta">
+            <div><strong>Order ID:</strong> ${escapeHTML(orderId)}</div>
+            <div><strong>Amount Paid:</strong> ${formatPKR(total)}</div>
+            <div><strong>Payment Method:</strong> ${escapeHTML(paymentMethod)}</div>
+            <div><strong>Phone:</strong> ${escapeHTML(customerPhone)}</div>
+            <div class="full"><strong>Delivery Address:</strong> ${escapeHTML(deliveryAddress)}</div>
+          </div>
+
+          <div class="confirmation-notice" role="alert">
+            Important Notice: ${escapeHTML(NO_RETURN_NOTICE)}
+          </div>
+
+          <div class="confirmation-actions">
+            <a href="index.html" class="btn btn-primary">Back to Cloud Kitchen Home</a>
+            <a href="desi-handi.html" class="btn btn-outline">Browse More Dishes</a>
+          </div>
+        `;
+        confirmationBox.hidden = false;
+      }
+
+      if (layoutGrid) layoutGrid.hidden = true;
+      clearCart();
+      showToast(`Payment confirmed (${orderId})`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -605,8 +590,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initCartControls();
-    renderCart();
     initHomePage();
-    initMenuPage();
+    initCategoryPage();
+    initCheckoutPage();
+    renderCartDrawer();
   });
 })();

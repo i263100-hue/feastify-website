@@ -1,13 +1,36 @@
 /**
- * Feastify Restaurant & Hotel — Menu, Suites & Testimonials Catalog
+ * Feastify Cloud Kitchen — Food Catalog & Delivery Reviews
  */
 window.FEASTIFY_DATA = {
   categories: [
-    { id: 'all', label: 'All Dishes' },
-    { id: 'desi', label: 'Desi & Handi' },
-    { id: 'fastfood', label: 'Fast Food' },
-    { id: 'sweets', label: 'Sweets' },
-    { id: 'breads-beverages', label: 'Breads & Beverages' }
+    {
+      id: 'desi-handi',
+      label: 'Desi & Handi',
+      page: 'desi-handi.html',
+      image: 'images/mutton-handi.jpg',
+      summary: 'Mutton Handi & Karahi, Nawab Nihari, Royal Biryani, and Shahi Daal Mash.'
+    },
+    {
+      id: 'fast-food',
+      label: 'Fast Food',
+      page: 'fast-food.html',
+      image: 'images/zinger-fries.jpg',
+      summary: 'Double-crunch Zinger Burgers, Golden Masala Fries, and Loaded Cheese Fries.'
+    },
+    {
+      id: 'sweets',
+      label: 'Sweets',
+      page: 'sweets.html',
+      image: 'images/sweets.jpg',
+      summary: 'Warm Desi Ghee Gajar ka Halwa and chilled Royal Lab-e-Shireen.'
+    },
+    {
+      id: 'breads-drinks',
+      label: 'Breads & Drinks',
+      page: 'breads-drinks.html',
+      image: 'images/breads-drinks.jpg',
+      summary: 'Tandoor-baked Roghni & Garlic Naan, Tandoori Roti, and ice-cold Cold Drinks.'
+    }
   ],
 
   menuItems: [
@@ -15,26 +38,26 @@ window.FEASTIFY_DATA = {
     {
       id: 'mutton-handi',
       name: 'Shahi Mutton Handi',
-      category: 'desi',
+      category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'Mutton',
       price: 2450,
-      unit: 'Full Clay Handi',
+      unit: 'Sealed Delivery Handi',
       spice: 'Medium-Rich',
       tag: 'Best Seller',
       featured: true,
       image: 'images/mutton-handi.jpg',
       description:
-        'Boneless tender mutton slow-simmered in a traditional clay handi with roasted coriander, cream, green chilies, and fresh ginger.'
+        'Boneless tender mutton slow-simmered in a traditional handi with roasted coriander, cream, green chilies, and fresh ginger, packed piping hot.'
     },
     {
       id: 'peshawari-mutton-karahi',
       name: 'Peshawari Mutton Karahi',
-      category: 'desi',
+      category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'Mutton',
       price: 2650,
-      unit: '1 Kg Wok Serve',
+      unit: '1 Kg Delivery Box',
       spice: 'Savory Spice',
       tag: 'Chef Special',
       featured: false,
@@ -45,7 +68,7 @@ window.FEASTIFY_DATA = {
     {
       id: 'nawab-nihari',
       name: 'Nawab Special Nihari',
-      category: 'desi',
+      category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'Nihari',
       price: 1650,
@@ -55,12 +78,12 @@ window.FEASTIFY_DATA = {
       featured: true,
       image: 'images/nihari.jpg',
       description:
-        'Overnight slow-braised shank in rich bone-marrow gravy infused with long pepper and fennel, garnished with ginger, lemon, and chilies.'
+        'Overnight slow-braised shank in rich bone-marrow gravy infused with long pepper and fennel, delivered with fresh ginger, lemon, and green chilies.'
     },
     {
       id: 'maghaz-nihari',
       name: 'Maghaz Mutton Nihari',
-      category: 'desi',
+      category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'Nihari',
       price: 1950,
@@ -75,26 +98,26 @@ window.FEASTIFY_DATA = {
     {
       id: 'royal-dum-biryani',
       name: 'Royal Dum Biryani',
-      category: 'desi',
+      category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'Biryani',
       price: 980,
-      unit: 'Full Platter + Raita',
+      unit: 'Full Box + Raita',
       spice: 'Fragrant Spice',
       tag: 'Popular',
       featured: true,
       image: 'images/biryani.jpg',
       description:
-        'Aged saffron basmati rice layered with marinated meat, caramelized shallots, fresh mint, and house-whisked cumin raita.'
+        'Aged saffron basmati rice layered with spiced meat, caramelized shallots, fresh mint, and cool cumin raita.'
     },
     {
       id: 'sindhi-mutton-biryani',
       name: 'Sindhi Mutton Biryani',
-      category: 'desi',
+      category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'Biryani',
       price: 1350,
-      unit: 'Full Platter + Raita',
+      unit: 'Full Box + Raita',
       spice: 'Zesty & Bold',
       tag: 'House Favorite',
       featured: false,
@@ -105,14 +128,14 @@ window.FEASTIFY_DATA = {
     {
       id: 'shahi-daal-mash',
       name: 'Shahi Daal Mash Tarka',
-      category: 'desi',
+      category: 'desi-handi',
       categoryLabel: 'Desi & Handi',
       subcategory: 'Daal Mash',
       price: 780,
-      unit: 'Handi Bowl',
+      unit: 'Sealed Bowl',
       spice: 'Mild & Buttery',
       tag: 'Vegetarian',
-      featured: true,
+      featured: false,
       image: 'images/daal-mash.svg',
       description:
         'Creamy split urad lentils slow-cooked with garlic and topped with a sizzling desi ghee, roasted cumin, and red chili tarka.'
@@ -122,7 +145,7 @@ window.FEASTIFY_DATA = {
     {
       id: 'crunch-zinger-burger',
       name: 'Feastify Crunch Zinger Burger',
-      category: 'fastfood',
+      category: 'fast-food',
       categoryLabel: 'Fast Food',
       subcategory: 'Zinger Burgers',
       price: 790,
@@ -132,12 +155,12 @@ window.FEASTIFY_DATA = {
       featured: true,
       image: 'images/zinger-fries.jpg',
       description:
-        'Double-crunch marinated chicken thigh fillet, melted aged cheddar, crisp iceberg lettuce, and smoky house sauce in a buttered brioche bun.'
+        'Double-crunch marinated chicken thigh fillet, melted aged cheddar, crisp iceberg lettuce, and smoky house sauce in a toasted brioche bun.'
     },
     {
       id: 'fiery-zinger-burger',
       name: 'Royal Fiery Zinger Burger',
-      category: 'fastfood',
+      category: 'fast-food',
       categoryLabel: 'Fast Food',
       subcategory: 'Zinger Burgers',
       price: 860,
@@ -152,26 +175,26 @@ window.FEASTIFY_DATA = {
     {
       id: 'golden-masala-fries',
       name: 'Golden Masala Fries',
-      category: 'fastfood',
+      category: 'fast-food',
       categoryLabel: 'Fast Food',
       subcategory: 'Fries',
       price: 420,
-      unit: 'Large Basket',
+      unit: 'Crispy Carton',
       spice: 'Tangy Chaat',
       tag: 'Crispy',
       featured: false,
       image: 'images/zinger-fries.jpg',
       description:
-        'Hand-cut double-fried potatoes dusted in Feastify signature chaat spice blend and served with mint-garlic dip.'
+        'Hand-cut double-fried potatoes dusted in Feastify signature chaat spice blend and packed with mint-garlic dip.'
     },
     {
       id: 'loaded-cheese-fries',
       name: 'Loaded Cheese & Zinger Fries',
-      category: 'fastfood',
+      category: 'fast-food',
       categoryLabel: 'Fast Food',
       subcategory: 'Fries',
       price: 680,
-      unit: 'Sharing Tray',
+      unit: 'Sharing Box',
       spice: 'Savory',
       tag: 'Crowd Pleaser',
       featured: false,
@@ -188,7 +211,7 @@ window.FEASTIFY_DATA = {
       categoryLabel: 'Sweets',
       subcategory: 'Gajar ka Halwa',
       price: 650,
-      unit: '250g Warm Bowl',
+      unit: '250g Warm Box',
       spice: 'Sweet Cardamom',
       tag: 'Winter Classic',
       featured: true,
@@ -212,27 +235,27 @@ window.FEASTIFY_DATA = {
         'Silky chilled vermicelli milk custard folded with whipped cream, seasonal fruits, ruby jelly cubes, and toasted almonds.'
     },
 
-    // Breads & Beverages
+    // Breads & Drinks
     {
       id: 'roghni-naan',
       name: 'Roghni Naan',
-      category: 'breads-beverages',
-      categoryLabel: 'Breads & Beverages',
+      category: 'breads-drinks',
+      categoryLabel: 'Breads & Drinks',
       subcategory: 'Breads',
       price: 140,
       unit: 'Fresh Tandoor Piece',
       spice: 'Butter & Sesame',
       tag: 'Tandoor Fresh',
-      featured: false,
+      featured: true,
       image: 'images/breads-drinks.jpg',
       description:
-        'Soft, blistered clay-oven flatbread brushed generously with melted butter and toasted white sesame seeds.'
+        'Soft, blistered clay-oven flatbread brushed generously with melted butter and toasted white sesame seeds, wrapped in foil.'
     },
     {
       id: 'garlic-butter-naan',
       name: 'Garlic Butter Naan',
-      category: 'breads-beverages',
-      categoryLabel: 'Breads & Beverages',
+      category: 'breads-drinks',
+      categoryLabel: 'Breads & Drinks',
       subcategory: 'Breads',
       price: 170,
       unit: 'Fresh Tandoor Piece',
@@ -246,8 +269,8 @@ window.FEASTIFY_DATA = {
     {
       id: 'tandoori-roti',
       name: 'Khamiri Tandoori Roti',
-      category: 'breads-beverages',
-      categoryLabel: 'Breads & Beverages',
+      category: 'breads-drinks',
+      categoryLabel: 'Breads & Drinks',
       subcategory: 'Breads',
       price: 70,
       unit: 'Single Roti',
@@ -260,81 +283,54 @@ window.FEASTIFY_DATA = {
     },
     {
       id: 'chilled-cold-drink',
-      name: 'Chilled Cold Drink',
-      category: 'breads-beverages',
-      categoryLabel: 'Breads & Beverages',
+      name: 'Chilled Cold Drink (500ml)',
+      category: 'breads-drinks',
+      categoryLabel: 'Breads & Drinks',
       subcategory: 'Cold Drink',
       price: 180,
-      unit: '500ml Glass / Bottle',
+      unit: '500ml Bottle',
       spice: 'Ice Cold',
       tag: 'Refreshing',
       featured: false,
       image: 'images/breads-drinks.jpg',
       description:
-        'Sparkling chilled cola, lemon-lime, or orange soda served over crystal ice with a wedge of fresh lime.'
+        'Sparkling chilled cola, lemon-lime, or orange soft drink delivered cold alongside your meal.'
     },
     {
       id: 'fresh-mint-margarita',
-      name: 'Fresh Mint Margarita',
-      category: 'breads-beverages',
-      categoryLabel: 'Breads & Beverages',
+      name: 'Chilled Cold Drink & Lime Cooler (1.5L)',
+      category: 'breads-drinks',
+      categoryLabel: 'Breads & Drinks',
       subcategory: 'Cold Drink',
       price: 360,
-      unit: 'Tall Chilled Glass',
-      spice: 'Citrus Mint',
-      tag: 'Cooler',
+      unit: '1.5L Family Bottle',
+      spice: 'Ice Cold',
+      tag: 'Family Pack',
       featured: false,
       image: 'images/breads-drinks.jpg',
       description:
-        'Crushed garden mint, freshly squeezed lime, kala namak, and sparkling fizz blended with crushed ice.'
-    }
-  ],
-
-  hotelSuites: [
-    {
-      id: 'crimson-royal-suite',
-      name: 'Crimson Royal Suite',
-      rate: 'Rs. 24,500 / night',
-      description:
-        'Expansive king bedroom with private dining lounge, deep crimson velvet furnishings, marble rain shower, and skyline terrace.',
-      perks: ['King Bed', 'Complimentary Breakfast', '24/7 Room Service', 'Private Lounge']
-    },
-    {
-      id: 'amber-executive-room',
-      name: 'Amber Executive Room',
-      rate: 'Rs. 16,000 / night',
-      description:
-        'Refined boutique room designed for business and leisure travelers with artisan wood accents, work alcove, and espresso bar.',
-      perks: ['Queen / Twin', 'High-Speed Wi-Fi', 'Breakfast Included', 'Late Checkout']
-    },
-    {
-      id: 'heritage-family-suite',
-      name: 'Heritage Family Suite',
-      rate: 'Rs. 32,000 / night',
-      description:
-        'Two interconnecting cream-and-gold suites tailored for families, featuring a shared dining nook and priority restaurant seating.',
-      perks: ['2 Bedrooms', 'Airport Transfer', 'Welcome Platter', 'Concierge Care']
+        'Large chilled family bottle of sparkling cold drink ideal for group handi and biryani deliveries.'
     }
   ],
 
   testimonials: [
     {
       quote:
-        'The Shahi Mutton Handi and Nawab Nihari tasted like a royal feast, and checking into the Crimson Suite upstairs made our anniversary effortless.',
-      author: 'Ayesha & Tariq Mahmood',
-      role: 'Weekend Hotel & Dining Guests'
+        'The Shahi Mutton Handi and Nawab Nihari arrived piping hot in spill-proof containers—tasted straight off the stove!',
+      author: 'Ayesha Mahmood',
+      role: 'Verified Delivery Customer'
     },
     {
       quote:
-        'From crisp Zinger Burgers for the kids to Gajar ka Halwa and piping hot Roghni Naan for the elders, every single course arrived fresh.',
+        'Ordered Zinger Burgers, Masala Fries, and Gajar ka Halwa for our family movie night. Everything stayed crisp and warm.',
       author: 'Bilal Siddiqui',
-      role: 'Family Dinner Patron'
+      role: 'Weekend Order Patron'
     },
     {
       quote:
-        'Immaculate rooms, warm hospitality, and late-night room service that brings real tandoor-fresh biryani straight to your door.',
+        'Best late-night Biryani and Roghni Naan delivery in town. Quick checkout and zero packaging leaks.',
       author: 'Sana Farooq',
-      role: 'Executive Stay Guest'
+      role: 'Repeat Cloud Kitchen Guest'
     }
   ]
 };
