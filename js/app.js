@@ -1,14 +1,14 @@
 /**
  * Feastify Cloud Kitchen — Interactive Application Logic
- * Handles shared navigation, localStorage cart persistence, category page filtering,
- * home quick preview, and checkout payment confirmation.
+ * Handles shared navigation, localStorage cart persistence, distance-based delivery fees,
+ * free delivery rules, advance payment submission, and manual owner verification.
  */
 (function () {
   'use strict';
 
   const STORAGE_CART_KEY = 'feastify_cart_v1';
-  const DELIVERY_FEE = 150;
-  const FREE_DELIVERY_THRESHOLD = 3500;
+  const STORAGE_DISTANCE_KEY = 'feastify_distance_v1';
+  const STORAGE_ORDER_KEY = 'feastify_active_order_v1';
   const NO_RETURN_NOTICE = 'Food cannot be returned after payment.';
 
   const DATA = window.FEASTIFY_DATA || {
@@ -19,6 +19,8 @@
 
   const state = {
     cart: loadCart(),
+    distanceKm: loadDistance(),
+    activeOrder: loadActiveOrder(),
     activeSubcategory: 'All',
     searchQuery: ''
   };
@@ -48,7 +50,49 @@
     try {
       localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
     } catch (err) {
-      // Ignore storage quota errors gracefully
+      // Ignore storage quota errors
+    }
+  }
+
+  function loadDistance() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DISTANCE_KEY);
+      if (raw === null) return 5;
+      const num = parseFloat(raw);
+      return Number.isFinite(num) && num >= 0 ? num : 5;
+    } catch (err) {
+      return 5;
+    }
+  }
+
+  function saveDistance(km) {
+    state.distanceKm = km;
+    try {
+      localStorage.setItem(STORAGE_DISTANCE_KEY, String(km));
+    } catch (err) {
+      // Ignore storage quota errors
+    }
+  }
+
+  function loadActiveOrder() {
+    try {
+      const raw = localStorage.getItem(STORAGE_ORDER_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveActiveOrder(order) {
+    state.activeOrder = order;
+    try {
+      if (order) {
+        localStorage.setItem(STORAGE_ORDER_KEY, JSON.stringify(order));
+      } else {
+        localStorage.removeItem(STORAGE_ORDER_KEY);
+      }
+    } catch (err) {
+      // Ignore storage quota errors
     }
   }
 
@@ -70,6 +114,125 @@
   }
 
   /* ------------------------------------------------------------------------
+     Distance-Based Delivery Fee & Free Delivery Rules
+     ------------------------------------------------------------------------ */
+
+  function calculateDeliveryDetails(subtotal, distanceKm) {
+    const distance = Number(distanceKm);
+
+    if (!Number.isFinite(distance) || distance < 0) {
+      return {
+        isValid: false,
+        isBlocked: true,
+        deliveryFee: 0,
+        isFreeDelivery: false,
+        tierLabel: 'Invalid Distance',
+        freeMessage: '',
+        blockMessage: 'Please enter a valid delivery distance between 0 and 30 km.'
+      };
+    }
+
+    if (distance > 30) {
+      return {
+        isValid: false,
+        isBlocked: true,
+        deliveryFee: 0,
+        isFreeDelivery: false,
+        tierLabel: 'Beyond 30 km (Unavailable)',
+        freeMessage: '',
+        blockMessage:
+          'Delivery beyond 30 km is not available. Please choose an address within 30 km of Feastify Cloud Kitchen.'
+      };
+    }
+
+    if (subtotal <= 0) {
+      return {
+        isValid: true,
+        isBlocked: false,
+        deliveryFee: 0,
+        isFreeDelivery: false,
+        tierLabel:
+          distance <= 10
+            ? '0 - 10 km'
+            : distance <= 20
+              ? '10.1 - 20 km'
+              : '20.1 - 30 km',
+        freeMessage: '',
+        blockMessage: ''
+      };
+    }
+
+    // Rule 1: Up to 10 km (0 - 10 km)
+    if (distance <= 10) {
+      const isFree = subtotal > 2500;
+      return {
+        isValid: true,
+        isBlocked: false,
+        deliveryFee: isFree ? 0 : 150,
+        isFreeDelivery: isFree,
+        tierLabel: '0 - 10 km',
+        freeMessage: isFree
+          ? 'Free Delivery Unlocked! (Orders above Rs. 2,500 within 10 km)'
+          : '',
+        blockMessage: ''
+      };
+    }
+
+    // Rule 2: More than 10 km up to 20 km (10.1 - 20 km)
+    if (distance <= 20) {
+      const isFree = subtotal >= 5000;
+      return {
+        isValid: true,
+        isBlocked: false,
+        deliveryFee: isFree ? 0 : 300,
+        isFreeDelivery: isFree,
+        tierLabel: '10.1 - 20 km',
+        freeMessage: isFree
+          ? 'Free Delivery Unlocked! (Orders of Rs. 5,000+ for 10.1 - 20 km)'
+          : '',
+        blockMessage: ''
+      };
+    }
+
+    // Rule 3: More than 20 km up to 30 km (20.1 - 30 km)
+    const isFree = subtotal >= 5000;
+    return {
+      isValid: true,
+      isBlocked: false,
+      deliveryFee: isFree ? 0 : 500,
+      isFreeDelivery: isFree,
+      tierLabel: '20.1 - 30 km',
+      freeMessage: isFree
+        ? 'Free Delivery Unlocked! (Orders of Rs. 5,000+ for 20.1 - 30 km)'
+        : '',
+      blockMessage: ''
+    };
+  }
+
+  function getCartTotals() {
+    let itemCount = 0;
+    let subtotal = 0;
+
+    state.cart.forEach((entry) => {
+      const item = findMenuItem(entry.id);
+      if (!item) return;
+      itemCount += entry.qty;
+      subtotal += item.price * entry.qty;
+    });
+
+    const delivery = calculateDeliveryDetails(subtotal, state.distanceKm);
+    const total = delivery.isBlocked ? subtotal : subtotal + delivery.deliveryFee;
+
+    return {
+      itemCount,
+      subtotal,
+      deliveryFee: delivery.deliveryFee,
+      total,
+      delivery
+    };
+  }
+
+  /* ------------------------------------------------------------------------
      Toast Feedback
      ------------------------------------------------------------------------ */
 
@@ -88,24 +251,6 @@
   /* ------------------------------------------------------------------------
      Cart State Mutations & Shared UI Sync
      ------------------------------------------------------------------------ */
-
-  function getCartTotals() {
-    let itemCount = 0;
-    let subtotal = 0;
-
-    state.cart.forEach((entry) => {
-      const item = findMenuItem(entry.id);
-      if (!item) return;
-      itemCount += entry.qty;
-      subtotal += item.price * entry.qty;
-    });
-
-    const deliveryFee =
-      subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
-    const total = subtotal + deliveryFee;
-
-    return { itemCount, subtotal, deliveryFee, total };
-  }
 
   function syncAllCartViews() {
     renderCartDrawer();
@@ -171,6 +316,24 @@
     `;
   }
 
+  function renderDeliveryStatusBanner(el, itemCount, delivery) {
+    if (!el) return;
+    if (delivery.isBlocked) {
+      el.textContent = delivery.blockMessage;
+      el.className = 'status-banner blocked';
+      el.hidden = false;
+      return;
+    }
+    if (itemCount > 0 && delivery.isFreeDelivery) {
+      el.textContent = delivery.freeMessage;
+      el.className = 'status-banner free';
+      el.hidden = false;
+      return;
+    }
+    el.textContent = '';
+    el.hidden = true;
+  }
+
   function renderCartDrawer() {
     const badge = document.getElementById('cartBadge');
     const body = document.getElementById('cartBody');
@@ -179,23 +342,38 @@
     const totalEl = document.getElementById('cartTotal');
     const checkoutLink = document.getElementById('cartCheckoutLink');
     const clearBtn = document.getElementById('clearCartBtn');
+    const drawerDistanceInput = document.getElementById('drawerDistanceInput');
+    const drawerStatusBanner = document.getElementById('drawerDeliveryBanner');
 
-    const { itemCount, subtotal, deliveryFee, total } = getCartTotals();
+    const { itemCount, subtotal, deliveryFee, total, delivery } = getCartTotals();
 
     if (badge) badge.textContent = String(itemCount);
+    if (
+      drawerDistanceInput &&
+      document.activeElement !== drawerDistanceInput
+    ) {
+      drawerDistanceInput.value = String(state.distanceKm);
+    }
+
     if (subtotalEl) subtotalEl.textContent = formatPKR(subtotal);
     if (feeEl) {
-      feeEl.textContent =
-        subtotal >= FREE_DELIVERY_THRESHOLD
-          ? 'Free (Rs. 3,500+)'
+      feeEl.textContent = delivery.isBlocked
+        ? 'Unavailable (>30 km)'
+        : delivery.isFreeDelivery && itemCount > 0
+          ? 'Rs. 0 (Free Delivery)'
           : formatPKR(deliveryFee);
     }
-    if (totalEl) totalEl.textContent = formatPKR(total);
+    if (totalEl) {
+      totalEl.textContent = delivery.isBlocked ? 'Blocked (>30 km)' : formatPKR(total);
+    }
 
+    renderDeliveryStatusBanner(drawerStatusBanner, itemCount, delivery);
+
+    const disableCheckout = itemCount === 0 || delivery.isBlocked;
     if (clearBtn) clearBtn.disabled = itemCount === 0;
     if (checkoutLink) {
-      checkoutLink.classList.toggle('disabled', itemCount === 0);
-      checkoutLink.setAttribute('aria-disabled', String(itemCount === 0));
+      checkoutLink.classList.toggle('disabled', disableCheckout);
+      checkoutLink.setAttribute('aria-disabled', String(disableCheckout));
     }
 
     if (!body) return;
@@ -235,11 +413,18 @@
     document.body.style.overflow = '';
   }
 
+  function handleDistanceUpdate(rawValue) {
+    const parsed = rawValue === '' ? -1 : parseFloat(rawValue);
+    saveDistance(Number.isFinite(parsed) ? parsed : -1);
+    syncAllCartViews();
+  }
+
   function initCartControls() {
     const trigger = document.getElementById('cartTrigger');
     const closeBtn = document.getElementById('cartClose');
     const backdrop = document.getElementById('cartBackdrop');
     const clearBtn = document.getElementById('clearCartBtn');
+    const drawerDistanceInput = document.getElementById('drawerDistanceInput');
 
     if (trigger) trigger.addEventListener('click', openCartDrawer);
     if (closeBtn) closeBtn.addEventListener('click', closeCartDrawer);
@@ -249,6 +434,13 @@
       if (event.key === 'Escape') closeCartDrawer();
     });
 
+    if (drawerDistanceInput) {
+      drawerDistanceInput.value = String(state.distanceKm);
+      drawerDistanceInput.addEventListener('input', (event) => {
+        handleDistanceUpdate(event.target.value);
+      });
+    }
+
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         clearCart();
@@ -256,7 +448,6 @@
       });
     }
 
-    // Delegate quantity, remove, and add-to-cart buttons globally (drawer + checkout + cards)
     document.addEventListener('click', (event) => {
       const addBtn = event.target.closest('[data-add-to-cart]');
       if (addBtn) {
@@ -452,8 +643,93 @@
   }
 
   /* ------------------------------------------------------------------------
-     Checkout & Payment Page (checkout.html)
+     Checkout, Distance Rules & Manual Owner Verification (checkout.html)
      ------------------------------------------------------------------------ */
+
+  function renderOrderConfirmationPanel() {
+    const confirmationBox = document.getElementById('paymentConfirmation');
+    if (!confirmationBox) return;
+
+    const order = state.activeOrder;
+    if (!order) {
+      confirmationBox.hidden = true;
+      confirmationBox.innerHTML = '';
+      return;
+    }
+
+    const isVerified = Boolean(order.paymentVerified);
+    const itemsSummary = (order.items || [])
+      .map((i) => `${escapeHTML(i.name)} &times; ${i.qty}`)
+      .join(', ');
+
+    confirmationBox.innerHTML = `
+      <span class="status-pill ${isVerified ? 'verified' : 'pending'}">
+        ${isVerified ? '&#10003; Payment Verified' : '&#9203; Pending Payment Verification'}
+      </span>
+      <h2>${
+        isVerified
+          ? 'Payment Verified &amp; Order Dispatched'
+          : 'Advance Payment Submitted'
+      }</h2>
+      <p>
+        ${
+          isVerified
+            ? 'Thank you, ' +
+              escapeHTML(order.customerName) +
+              '. Our owner has verified receipt of your advance payment and handed your order to the rider.'
+            : 'Thank you, ' +
+              escapeHTML(order.customerName) +
+              '. Your advance payment details have been submitted and are awaiting owner verification before order dispatch.'
+        }
+      </p>
+
+      ${
+        isVerified
+          ? `<div class="rider-dispatch-banner" role="status">Rider is on the way</div>`
+          : ''
+      }
+
+      <div class="confirmation-meta">
+        <div><strong>Order ID:</strong> ${escapeHTML(order.orderId)}</div>
+        <div><strong>Order Status:</strong> ${escapeHTML(order.status)}</div>
+        <div><strong>Advance Payment:</strong> ${formatPKR(order.total)}</div>
+        <div><strong>Delivery Distance:</strong> ${escapeHTML(order.distanceKm)} km (${escapeHTML(order.tierLabel)})</div>
+        <div><strong>Payment Method:</strong> ${escapeHTML(order.paymentMethod)}</div>
+        <div><strong>Payment Ref / TID:</strong> ${escapeHTML(order.paymentReference)}</div>
+        <div class="full"><strong>Items:</strong> ${itemsSummary}</div>
+        <div class="full"><strong>Delivery Address:</strong> ${escapeHTML(order.deliveryAddress)} (${escapeHTML(order.customerPhone)})</div>
+      </div>
+
+      <div class="confirmation-notice" role="alert">
+        Important Notice: ${escapeHTML(NO_RETURN_NOTICE)}
+      </div>
+
+      <div class="owner-verification-panel" aria-label="Owner Payment Verification Control">
+        <h3>Owner / Admin Payment Verification</h3>
+        <p>
+          ${
+            isVerified
+              ? 'Payment receipt has been manually confirmed by the owner. Dispatch status is live.'
+              : 'Owner check: Verify that the advance payment reference above has settled in the Feastify account before releasing the rider.'
+          }
+        </p>
+        <div class="owner-actions">
+          ${
+            isVerified
+              ? ''
+              : `<button type="button" class="btn btn-primary btn-sm" id="ownerVerifyBtn">
+                  Confirm Payment Received (Owner)
+                </button>`
+          }
+          <button type="button" class="btn btn-outline btn-sm" id="newOrderBtn">
+            Start New Order
+          </button>
+        </div>
+      </div>
+    `;
+
+    confirmationBox.hidden = false;
+  }
 
   function renderCheckoutPage() {
     const itemsList = document.getElementById('checkoutItemsList');
@@ -461,19 +737,31 @@
 
     const emptyBox = document.getElementById('checkoutEmpty');
     const layoutGrid = document.getElementById('checkoutLayout');
+    const confirmationBox = document.getElementById('paymentConfirmation');
+    const distanceInput = document.getElementById('deliveryDistance');
+    const checkoutBanner = document.getElementById('checkoutDeliveryBanner');
     const summarySubtotal = document.getElementById('summarySubtotal');
     const summaryDelivery = document.getElementById('summaryDelivery');
+    const summaryTier = document.getElementById('summaryDistanceTier');
     const summaryTotal = document.getElementById('summaryTotal');
     const payBtn = document.getElementById('payNowBtn');
-    const confirmationBox = document.getElementById('paymentConfirmation');
 
-    const isConfirmed = confirmationBox && !confirmationBox.hidden;
-    const { itemCount, subtotal, deliveryFee, total } = getCartTotals();
+    if (distanceInput && document.activeElement !== distanceInput) {
+      distanceInput.value = String(state.distanceKm);
+    }
 
-    if (isConfirmed) {
+    const { itemCount, subtotal, deliveryFee, total, delivery } = getCartTotals();
+
+    // Show active order confirmation/verification panel if an order is active and cart is empty
+    if (state.activeOrder && itemCount === 0) {
+      renderOrderConfirmationPanel();
       if (layoutGrid) layoutGrid.hidden = true;
       if (emptyBox) emptyBox.hidden = true;
       return;
+    }
+
+    if (confirmationBox) {
+      confirmationBox.hidden = true;
     }
 
     if (itemCount === 0) {
@@ -493,26 +781,77 @@
       .join('');
 
     if (summarySubtotal) summarySubtotal.textContent = formatPKR(subtotal);
+    if (summaryTier) {
+      summaryTier.textContent = `${state.distanceKm >= 0 ? state.distanceKm : 0} km (${delivery.tierLabel})`;
+    }
     if (summaryDelivery) {
-      summaryDelivery.textContent =
-        subtotal >= FREE_DELIVERY_THRESHOLD
-          ? 'Free (Rs. 3,500+)'
+      summaryDelivery.textContent = delivery.isBlocked
+        ? 'Unavailable'
+        : delivery.isFreeDelivery
+          ? 'Rs. 0 (Free Delivery)'
           : formatPKR(deliveryFee);
     }
-    if (summaryTotal) summaryTotal.textContent = formatPKR(total);
-    if (payBtn) payBtn.textContent = `Pay ${formatPKR(total)} & Confirm Order`;
+    if (summaryTotal) {
+      summaryTotal.textContent = delivery.isBlocked
+        ? 'Delivery Unavailable'
+        : formatPKR(total);
+    }
+
+    renderDeliveryStatusBanner(checkoutBanner, itemCount, delivery);
+
+    if (payBtn) {
+      payBtn.disabled = delivery.isBlocked;
+      payBtn.textContent = delivery.isBlocked
+        ? 'Delivery Unavailable Beyond 30 km'
+        : `Submit Advance Payment (${formatPKR(total)})`;
+    }
   }
 
   function initCheckoutPage() {
     const form = document.getElementById('checkoutForm');
     if (!form) return;
 
+    const distanceInput = document.getElementById('deliveryDistance');
+    const confirmationBox = document.getElementById('paymentConfirmation');
+
+    if (distanceInput) {
+      distanceInput.value = String(state.distanceKm);
+      distanceInput.addEventListener('input', (event) => {
+        handleDistanceUpdate(event.target.value);
+      });
+    }
+
+    if (confirmationBox) {
+      confirmationBox.addEventListener('click', (event) => {
+        if (event.target.closest('#ownerVerifyBtn')) {
+          if (!state.activeOrder) return;
+          state.activeOrder.paymentVerified = true;
+          state.activeOrder.status = 'Rider is on the way';
+          saveActiveOrder(state.activeOrder);
+          renderOrderConfirmationPanel();
+          showToast('Payment verified! Rider is on the way');
+        } else if (event.target.closest('#newOrderBtn')) {
+          saveActiveOrder(null);
+          renderCheckoutPage();
+          showToast('Ready for a new Feastify order');
+        }
+      });
+    }
+
     renderCheckoutPage();
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      const { itemCount, total } = getCartTotals();
+      const { itemCount, subtotal, deliveryFee, total, delivery } =
+        getCartTotals();
+
       if (itemCount === 0) return;
+
+      if (delivery.isBlocked) {
+        showToast('Delivery beyond 30 km is not available');
+        renderCheckoutPage();
+        return;
+      }
 
       const customerName =
         document.getElementById('customerName')?.value.trim() || 'Guest';
@@ -520,43 +859,44 @@
         document.getElementById('customerPhone')?.value.trim() || '';
       const deliveryAddress =
         document.getElementById('deliveryAddress')?.value.trim() || '';
+      const paymentReference =
+        document.getElementById('paymentReference')?.value.trim() || '';
       const paymentMethod =
         form.querySelector('input[name="paymentMethod"]:checked')?.value ||
-        'Credit / Debit Card';
+        'Bank Transfer (IBFT)';
 
-      const orderId = 'FST-' + Math.floor(10000 + Math.random() * 90000);
-      const confirmationBox = document.getElementById('paymentConfirmation');
-      const layoutGrid = document.getElementById('checkoutLayout');
+      const snapshotItems = state.cart
+        .map((entry) => {
+          const item = findMenuItem(entry.id);
+          return item
+            ? { id: item.id, name: item.name, qty: entry.qty, price: item.price }
+            : null;
+        })
+        .filter(Boolean);
 
-      if (confirmationBox) {
-        confirmationBox.innerHTML = `
-          <span class="confirmation-badge">&#10003; Payment Confirmed</span>
-          <h2>Thank You, ${escapeHTML(customerName)}!</h2>
-          <p>Your Feastify Cloud Kitchen order is now being freshly prepared for delivery.</p>
+      const newOrder = {
+        orderId: 'FST-' + Math.floor(10000 + Math.random() * 90000),
+        customerName,
+        customerPhone,
+        deliveryAddress,
+        distanceKm: state.distanceKm,
+        tierLabel: delivery.tierLabel,
+        paymentMethod,
+        paymentReference,
+        items: snapshotItems,
+        subtotal,
+        deliveryFee,
+        total,
+        status: 'Pending Payment Verification',
+        paymentVerified: false
+      };
 
-          <div class="confirmation-meta">
-            <div><strong>Order ID:</strong> ${escapeHTML(orderId)}</div>
-            <div><strong>Amount Paid:</strong> ${formatPKR(total)}</div>
-            <div><strong>Payment Method:</strong> ${escapeHTML(paymentMethod)}</div>
-            <div><strong>Phone:</strong> ${escapeHTML(customerPhone)}</div>
-            <div class="full"><strong>Delivery Address:</strong> ${escapeHTML(deliveryAddress)}</div>
-          </div>
-
-          <div class="confirmation-notice" role="alert">
-            Important Notice: ${escapeHTML(NO_RETURN_NOTICE)}
-          </div>
-
-          <div class="confirmation-actions">
-            <a href="index.html" class="btn btn-primary">Back to Cloud Kitchen Home</a>
-            <a href="desi-handi.html" class="btn btn-outline">Browse More Dishes</a>
-          </div>
-        `;
-        confirmationBox.hidden = false;
-      }
-
-      if (layoutGrid) layoutGrid.hidden = true;
-      clearCart();
-      showToast(`Payment confirmed (${orderId})`);
+      saveActiveOrder(newOrder);
+      state.cart = [];
+      saveCart();
+      syncAllCartViews();
+      form.reset();
+      showToast(`Advance payment submitted (${newOrder.orderId})`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
