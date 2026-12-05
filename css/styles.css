@@ -267,19 +267,15 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
-.brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
-  color: var(--gold-light);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
-  border: 1.5px solid var(--gold);
+.brand-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: var(--cream);
+  border: 1.5px solid rgba(217, 155, 38, 0.55);
   box-shadow: var(--shadow-sm);
+  padding: 2px;
 }
 
 .brand-text {
