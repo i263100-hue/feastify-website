@@ -700,7 +700,7 @@ window.FEASTIFY_DATA = {
       spice: 'Ice Cold',
       tag: 'Local Favorite',
       featured: false,
-      image: 'images/dishes/pepsi.jpg',
+      image: 'images/dishes/cola-next.png',
       description:
         'Chilled Pakistani Cola Next with bold caramelized cola fizz, packed cold in insulated drink sleeves.'
     },
@@ -715,7 +715,7 @@ window.FEASTIFY_DATA = {
       spice: 'Lemon-Lime Cold',
       tag: 'Crisp Citrus',
       featured: false,
-      image: 'images/sprite.png',
+      image: 'images/spritee.png',
       description:
         'Clean, caffeine-free lemon-lime Sprite delivered chilled to balance rich spiced karahi and BBQ platters.'
     },
