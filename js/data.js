@@ -700,7 +700,7 @@ window.FEASTIFY_DATA = {
       spice: 'Ice Cold',
       tag: 'Local Favorite',
       featured: false,
-      image: 'images/dishes/cola-next.jpg',
+      image: 'images/dishes/pepsi.jpg',
       description:
         'Chilled Pakistani Cola Next with bold caramelized cola fizz, packed cold in insulated drink sleeves.'
     },
@@ -715,7 +715,7 @@ window.FEASTIFY_DATA = {
       spice: 'Lemon-Lime Cold',
       tag: 'Crisp Citrus',
       featured: false,
-      image: 'images/spritee.jpg',
+      image: 'images/sprite.png',
       description:
         'Clean, caffeine-free lemon-lime Sprite delivered chilled to balance rich spiced karahi and BBQ platters.'
     },
@@ -730,7 +730,7 @@ window.FEASTIFY_DATA = {
       spice: 'Orange Fizz',
       tag: 'Fruity Chill',
       featured: false,
-      image: 'images/fantaa.jpg',
+      image: 'images/fantaa.png',
       description:
         'Vibrant sparkling orange Fanta served ice-cold for Zinger burgers, fries, and family feasts.'
     },
@@ -745,7 +745,7 @@ window.FEASTIFY_DATA = {
       spice: 'Lemon-Lime Cold',
       tag: 'Refreshing',
       featured: false,
-      image: 'images/7 uppp.jpg',
+      image: 'images/7 uppp.png',
       description:
         'Zesty chilled 7UP lemon-lime soda delivered cold—a timeless match for Biryani, Nihari, and Iftar snacks.'
     },
@@ -760,7 +760,7 @@ window.FEASTIFY_DATA = {
       spice: 'Chilled Pure',
       tag: 'Essential',
       featured: false,
-      image: 'images/waterrr.jpg',
+      image: 'images/waterrr.png',
       description:
         'Sealed chilled mineral water bottle purified and packed cold for every doorstep delivery.'
     }
