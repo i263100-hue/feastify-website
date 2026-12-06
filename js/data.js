@@ -715,7 +715,7 @@ window.FEASTIFY_DATA = {
       spice: 'Lemon-Lime Cold',
       tag: 'Crisp Citrus',
       featured: false,
-      image: 'images/spritee.png',
+      image: 'images/spritee.jpg',
       description:
         'Clean, caffeine-free lemon-lime Sprite delivered chilled to balance rich spiced karahi and BBQ platters.'
     },
